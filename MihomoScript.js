@@ -825,12 +825,12 @@ const serviceConfigs = [
       },
       Advertising: {
         ...ruleProviderCommonDomain,
-        url: 'https://github.com',
+        url: 'https://github.com/666OS/rules/raw/release/mihomo/domain/Advertising.mrs',
         path: './ruleset/Advertising.mrs',
       },
       '217heidai': {
         ...ruleProviderCommonDomain,
-        url: 'https://githubusercontent.com',
+        url: 'https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblockmihomo.mrs',
         path: './ruleset/217heidai.mrs',
       },
     },

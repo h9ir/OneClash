@@ -1,0 +1,438 @@
+#############################################
+# Quantumelt X 重写去广告
+# NoAds
+#############################################
+
+
+# >>>>>>>>>>>>>>> ✅ 1 ✅ <<<<<<<<<<<<<<
+# > 12123 交管12123去广告
+# hostname = gab.122.gov.cn
+^https?://gab.122.gov.cn/eapp/m/sysquery/adver$ url reject
+# > 12306 请在本地添加分流 host, ad.12306.cn, direct
+# hostname = ad.12306.cn
+^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList url script-analyze-echo-response https://github.com/ddgksf2013/Scripts/raw/master/12306.js
+
+
+# >>>>>>>>>>>>>>> ✅ A ✅ <<<<<<<<<<<<<<
+# > Apple
+# hostname = mesu.apple.com, gdmf.apple.com
+# iOS 正式版更新检测
+^https?:\/\/mesu\.apple\.com\/assets\/com_apple_MobileAsset_SoftwareUpdate\/com_apple_MobileAsset_SoftwareUpdate\.xml$ url reject
+# iOS Beta 更新检测
+^https?:\/\/mesu\.apple\.com\/assets\/com_apple_MobileAsset_SoftwareUpdate\/com_apple_MobileAsset_SoftwareUpdate_Beta\.xml$ url reject
+# 更新策略接口
+^https?:\/\/gdmf\.apple\.com\/v2\/(pmv|assets) url reject
+# > 阿里
+# hostname = amdc.m.taobao.com, acs.m.taobao.com, guide-acs.m.taobao.com, cn-acs.m.cainiao.com, acs.m.cainiao.com, poplayer.template.alibaba.com
+# 1. 阿里系 HTTPDNS 调度拦截（强制走系统 DNS，防止 App 绕过重写规则；保留 amdcopen 保障授权正常）
+^https?:\/\/amdc\.m\.taobao\.com\/amdc\/mobileDispatch url reject-200
+# 2. 淘宝 & 天猫：合并开屏广告、首焦弹窗、O2O 推广及通用广告接口
+^https?:\/\/(guide-)?acs\.m\.taobao\.com\/gw\/mtop\.(taobao|tmall)\.wireless\.home\.splash\.awesome\.get\/ url reject-dict
+^https?:\/\/(guide-)?acs\.m\.taobao\.com\/gw\/mtop\.(taobao\.ad\.|o2o\.ad\.(exposure|gateway)\.get\/) url reject-dict
+# 3. 阿里系全局 PopLayer 营销弹窗（淘宝、天猫、闲鱼、饿了么通用活动弹窗）
+^https?:\/\/poplayer\.template\.alibaba\.com\/.*\.json url reject-dict
+# 4. 闲鱼：合并开屏广告与信息流/弹窗广告接口
+^https?:\/\/(guide-)?acs\.m\.taobao\.com\/gw\/mtop\.(taobao\.idle\.home\.splash\.|idle\.ad\.) url reject-dict
+# 5. 菜鸟裹裹：合并开屏、信息流推广、搜索关键词推广及驿站广告（已避开取件码与物流引擎接口）
+^https?:\/\/(cn-)?acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.(guoguo\.nbnetflow\.ads\.(show|mshow)\.cn|adkeyword\.get\.cn|adx\.flyad\.getad|cncommunity\.my\.station\.query\.cn)\/ url reject-dict
+# 6. 饿了么：合并开屏广告与站内推广接口
+^https?:\/\/(guide-)?acs\.m\.taobao\.com\/gw\/mtop\.(alsc\.eleme\.miniapp\.splash\.|ele\.ad\.) url reject-dict
+
+
+# >>>>>>>>>>>>>>> ✅ G ✅ <<<<<<<<<<<<<<
+# > 高德地图
+# hostname = *.amap.com
+# 开屏广告与启动页推广
+^https?:\/\/.*\.amap\.com\/ws\/valueadded\/alimama\/splash_screen url reject-dict
+^https?:\/\/.*\.amap\.com\/ws\/faas\/amap-navigation\/main-page url reject-dict
+^https?:\/\/.*\.amap\.com\/ws\/aos\/perception\/publicTravel\/beforeNavi url reject-dict
+# 首页弹窗、营销活动与底部信息流
+^https?:\/\/.*\.amap\.com\/ws\/boss\/order_web\/.*_information url reject-200
+^https?:\/\/.*\.amap\.com\/ws\/shield\/search\/new_hotword url reject-dict
+^https?:\/\/.*\.amap\.com\/ws\/shield\/scene\/recommend url reject-dict
+^https?:\/\/.*\.amap\.com\/ws\/promotion-web\/resource url reject-dict
+^https?:\/\/.*\.amap\.com\/ws\/msgbox\/pull url reject-dict
+# 导航结束页推广与周边推荐
+^https?:\/\/.*\.amap\.com\/ws\/faas\/amap-navigation\/card-service-route-plan url reject-dict
+^https?:\/\/.*\.amap\.com\/ws\/shield\/dsp\/profile\/index\/nodefaasv3 url reject-dict
+# 第三方广告 SDK 与日志上报
+^https?:\/\/optimus-ads\.amap\.com\/ url reject-200
+^https?:\/\/page\.amap\.com\/.*\/ad\/ url reject-200
+^https?:\/\/logs\.amap\.com\/ws\/log\/upload url reject-200
+
+
+# >>>>>>>>>>>>>>> ✅ H ✅ <<<<<<<<<<<<<<
+# > 红果短剧 / 红果漫剧
+# hostname = *.pangolin-sdk-toutiao*.com, *.pglstatp-toutiao.com
+# 1. 仅拦截穿山甲 (Pangle) 独立第三方广告 SDK 拉取
+^https?:\/\/.*\.pangolin-sdk-toutiao.*\.com\/api\/ad\/union\/sdk\/get_ads\/ url reject-dict
+^https?:\/\/.*\.pangolin-sdk-toutiao.*\.com\/api\/ad\/union\/sdk\/stats\/ url reject-200
+^https?:\/\/.*\.pangolin-sdk-toutiao.*\.com\/api\/ad\/union\/sdk\/log\/ url reject-200
+# 2. 拦截穿山甲独立广告落地页与素材域名
+^https?:\/\/sf\d+-fe-tos\.pglstatp-toutiao\.com\/obj\/ad-pattern\/ url reject-200
+^https?:\/\/.*\.pglstatp-toutiao\.com\/.*\/ad\/ url reject-200
+
+
+# >>>>>>>>>>>>>>> ✅ J ✅ <<<<<<<<<<<<<<
+# > 京东系全能去广告重写（适配新版网关路径 & 参数乱序，零误杀）
+# hostname = api.m.jd.com, ms.jr.jd.com, daojia.jd.com, *.jd.com, jpush.jd.com
+# 1. 京东主站 & 京喜 - 新版开屏广告与启动预加载（兼容 /client.action 与 /api 路径）
+^https?:\/\/api\.m\.jd\.com\/(client\.action|api)\?.*functionId=(start|basicConfig|welcomeHome|queryMaterialAdverts)(&|$) url reject-dict
+# 2. 京东主站 - 首页浮窗、活动弹窗、搜索框热词推广与信息流广告（保留正常搜索与推荐）
+^https?:\/\/api\.m\.jd\.com\/(client\.action|api)\?.*functionId=(getTabHomeInfo|floatLayer|babelActivity|showMsg|queryPopup|searchBoxWord|stationPullService|uniformRecommend0|uniformRecommend6)(&|$) url reject-dict
+# 3. 京东金融 - 新版开屏、首页弹窗与悬浮推广挂件
+^https?:\/\/ms\.jr\.jd\.com\/gw\/generic\/(aladdin|base|uc)\/(new\/)?m\/(getSplashScreen|getLaunchAd|queryPopupInfo|getFloatIcon|queryAdInfo) url reject-dict
+# 4. 京东到家 - 启动开屏与首页弹窗
+^https?:\/\/daojia\.jd\.com\/client\?.*functionId=(startup\/getSplash|home\/popup)(&|$) url reject-dict
+# 5. 屏蔽隐私埋点、崩溃日志上报与推送遥测（降低后台耗电，不影响图片与订单）
+^https?:\/\/(mercury|uranus|mars)\.jd\.com\/log\.gif url reject-200
+^https?:\/\/\w+\.jddebug\.com\/diagnose url reject-200
+^https?:\/\/jpush\.jd\.com\/.*\/report url reject-200
+# > Jable
+# hostname = 91jable.top, 91jable.sbs, jable.cfd, jable1.com, jable888.com, jable888.net, jable1.net, jable1.art, jable1.nl, *.jable.tv, en.jable.tv, jable.tv
+^https?:\/\/(jable|(en|\w{2,3})\.jable)\.tv\/(?!(.*(\?mode|login|cdn-cgi|verify|auth|captch|(\.(js|css|jpg|jpeg|png|webp|gif|zip|woff|woff2|m3u8|mp4|mov|m4v|avi|mkv|flv|rmvb|wmv|rm|asf|asx|mp3|json|ico|otf|ttf))))).* url script-response-body https://limbopro.com/Adguard/Adblock4limbo.js
+# Jable_MultiDomain(优先维护jable.tv，其他为盗版镜像站或有添料)  
+^https?:\/\/(?:[a-zA-Z0-9-]+\.)*(?:91jable\.(?:top|sbs)|jable\.(?:cfd|tv)|jable1\.(?:com|net|art|nl)|jable888\.(?:com|net))\/(?!(?:.*\?(?:mode|login|cdn-cgi|verify|auth|captch)|.*\.(?:js|css|jpg|jpeg|png|webp|gif|zip|woff|woff2|m3u8|mp4|mov|m4v|avi|mkv|flv|rmvb|wmv|rm|asf|asx|mp3|json|ico|otf|ttf)$)).* url script-response-body https://limbopro.com/Adguard/Adblock4limbo.js
+
+
+# >>>>>>>>>>>>>>> ✅ M ✅ <<<<<<<<<<<<<<
+# > MissAv
+# hostname = missav.live, missav.ws, missav.ai, missav.com
+https://creative.live.missav\.(com|ai|ws)/widgets/Spot/lib.js url reject
+^https?:\/\/missav\.(ws|live|com|ai)\/(?!(.*(api|login|cdn-cgi|verify|auth|captch|(\.(js|css|jpg|jpeg|png|webp|gif|zip|woff|woff2|m3u8|mp4|mov|m4v|avi|mkv|flv|rmvb|wmv|rm|asf|asx|mp3|json|ico|otf|ttf))))).* url script-response-body https://limbopro.com/Adguard/Adblock4limbo.js
+# > 美团
+# hostname = portal-portm.meituan.com, mall.meituan.com, i.waimai.meituan.com
+# 1. 开屏广告与启动营销请求拦截（通过 horn 聚合请求和开屏接口过滤）
+^https?:\/\/portal-portm\.meituan\.com\/horn_ios\/mergeRequest url reject-dict
+^https?:\/\/mall\.meituan\.com\/api\/c\/homepage\/splash url reject-dict
+# 2. 首页领券悬浮红包、气泡广告与弹窗提示
+^https?:\/\/mall\.meituan\.com\/api\/c\/homepage\/bubble\/operate\/info url reject-dict
+# 3. 外卖/团购频道顶通、横幅与营销推广流 (DSP 资源)
+^https?:\/\/i\.waimai\.meituan\.com\/openh5\/homepage\/dsp\/resource\? url reject-dict
+# 4. 营销联盟与广告组件静态图片拦截
+^https?:\/\/p\d{1}\.meituan\.net\/(adunion|display|linglong|mmc|wmbanner)\/ url reject-img
+
+
+# >>>>>>>>>>>>>>> ✅ T ✅ <<<<<<<<<<<<<<
+
+
+# >>>>>>>>>>>>>>> ✅ Y ✅ <<<<<<<<<<<<<<
+# > 光大银行
+# hostname = mobile.cebbank.com, yghsh.cebbank.com
+^https?:\/\/mobile\.cebbank\.com\/cebclient\/ClientNoticeList url reject-200
+# > 广发银行
+# hostname = static.95508.com, mps.95508.com
+^https?:\/\/static\.95508\.com\/icppweb\/images\/modelMaterial\/accurate\/202\d{5}\/.*.(png|jpg) url reject-200
+^https?:\/\/static\.95508\.com\/icppweb\/images\/modelMaterial\/advertising\/202\d{5}\/.*.(png|jpg) url reject-200
+^https?:\/\/mps\.95508\.com\/mps\/club\/cardPortals\/adv\/\d{25}\.(png|jpg) url reject-img
+# > 发现精彩
+# hostname = static.95508.com
+# 开屏广告
+^https?:\/\/static\.95508\.com\/mmg\/images\/ads\/.+\/(.+1125?.+2436|.+%.+%|.+_.+_) url reject-dict
+^https?:\/\/static\.95508\.com\/mmg\/ciop\/sysabbr\/cmep\/images\/(apppopupads|popupads) url reject-dict
+# > 民生银行
+# hostname = www.cmbc.com.cn, rs.creditcard.cmbc.com.cn
+^https?:\/\/www\.cmbc\.com\.cn\/m\/image\/loadingpage\/ url reject-200
+^https?:\/\/www\.cmbc\.com\.cn\/m\/image\/banner\/.*.png url reject-200
+# > 农业银行
+# hostname = midc.cdn-static.abchina.com.cn, enjoy.cdn-static.abchina.com, firefly.abchina.com.cn
+# 1. 拦截 CDN 静态分发中心的文件/开屏广告图片（匹配路径更灵活）
+^https?:\/\/midc\.cdn-static\.abchina\.com\.cn\/distributecenterimg\/file\/download\/[a-zA-Z0-9_-]+ url reject
+# 2. 营销引擎 (yx-engine) 广告与推广弹窗拦截（采用负向断言白名单机制，保留核心UI组件）
+^https?:\/\/enjoy\.cdn-static\.abchina\.com\/yx-engine-web\/file\/download\/(?!(7dc2|fe96|cea3|06a8|1b11|d57b|6918|61db|2d58|aa23|8f1a|3e9c|4c2b)) url reject-200
+# 3. 拦截后台数据采集与用户行为埋点（萤火虫收集系统）
+^https?:\/\/firefly\.abchina\.com\.cn\/firefly-collection\/(Collect|upload|event) url reject-200
+# > 浦发银行
+# hostname = lban.spdb.com.cn, wap.spdb.com.cn
+^https?:\/\/lban\.spdb\.com\.cn\/mspmk-web-component\/getAdvList\.ah$ url reject
+^https?:\/\/lban\.spdb\.com\.cn\/mspmk-web-component\/getAdvertisementList\.ah url reject
+^https?:\/\/lban\.spdb\.com\.cn\/mspmk-web-component\/prefetchAdvList\.ah url reject
+^https?:\/\/wap\.spdb\.com\.cn\/mspmk-web-homeassist\/OpenScreenAdv\.ah$ url reject
+# > 招商银行
+# hostname = webappcfg.paas.cmbchina.com, mbmodule-openapi.paas.cmbchina.com
+# 开屏广告
+^https?:\/\/webappcfg\.paas\.cmbchina\.com\/v\d\/func\/getmarketconfig url reject-200
+# 首页横幅广告
+^https?:\/\/mbmodule-openapi\.paas\.cmbchina\.com\/graphic\/v2\/module\/graphic url reject-dict
+# > 掌上生活
+# hostname = mbasecc.bas.cmbchina.com, mbasecc.bcs.cmbchina.com, intellicc.bas.cmbchina.com, intellicc.bcs.cmbchina.com
+# 开屏广告
+^https?:\/\/mbasecc\.(bas|bcs)\.cmbchina\.com\/Edge\/api\/mlife\.clientface\.clientservice\.api\.advertiseService\/preCacheAdvertiseSec url reject-dict
+# 设置栏目内广告
+^https?:\/\/intellicc\.bas\.cmbchina\.com\/Edge\/api\/mlife\.intelli\.render\.api\.render\/getDynamicDataSec url reject
+# 首页随机弹窗
+^https?:\/\/intellicc\.bcs\.cmbchina\.com\/Edge\/api\/mlife\.intelli\.adrender\.api\.AdWork\/getAdsBySlotId url reject-dict
+# > 中国银行 缤纷生活
+# hostname = 
+^https?:\/\/mlife\.jf365\.boc\.cn\/AppPrj\/FirstPic\.do\?txnId=2PIC000001 url reject-200
+# > 中信银行
+# hostname = wap.bank.ecitic.com, imcs.citicbank.com
+^https?:\/\/wap.bank\.ecitic\.com:6443\/NMBFOServer\/cbframework\.do\?act=CUBEPAGEDATA url reject-200
+# 开屏广告
+^https:\/\/imcs\.citicbank\.com\/cloud\/([a-fA-F0-9]{32})\.(jpg|png) url reject
+^https?:\/\/imcs\.citicbank\.com\/cloud\/.+(1125.+2436|1242.+2688|750.+1638|563.+1218) url reject-dict
+# > 动卡空间
+# hostname = ump.sz.creditcard.ecitic.com, m.creditcard.ecitic.com
+^https?:\/\/ump\.sz\.creditcard\.ecitic\.com\/citiccard\/cm-ump\/ump-gateway\/ump-net-app\/ump-net-app\/adv url reject-dict
+^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/appspace-getway\/getWay\/dkkj-system-web\/system\/v\d\/init-config url reject-200
+# > 买单吧
+# hostname = creditcardapp.bankcomm.cn, creditcardapp.bankcomm.com, creditcard.bankcomm.cn, creditcard.bankcomm.com
+^https?:\/\/creditcard\.bankcomm\.(com|cn)\/tfimg\/public00\/M00\/[a-zA-Z0-9]{2}\/[a-zA-Z0-9]{2}\/[a-zA-Z0-9-]{30}\.(jpg|jpeg) url reject
+^https?:\/\/creditcardapp\.bankcomm\.(com|cn)\/mappweb_interface\/common\/(qryPopAds|qryLaunchAds)\.do url reject-200
+^https?:\/\/creditcardapp\.bankcomm\.(com|cn)\/rcg\/index\.html\?callbackurl=rcg\/index\.html&orclogin=1& url script-response-body https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/mdb.js
+^https?:\/\/creditcardapp\.bankcomm\.(com|cn)\/mappweb_interaction\/appInfo\/appNewestVersion url reject-200
+# > Youtube
+# hostname = -redirector*.googlevideo.com,*.googlevideo.com,www.youtube.com,s.youtube.com,youtubei.googleapis.com
+# ======= 视频广告请求 ======= #
+(^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?)&ctier=L(&.+?),ctier,(.+) url 302 $1$2$3
+^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?)).+&oad url reject-200
+# ======= 视频PIP|后台播放|瀑布流|搜索页|播放页|短视频|贴片广告  ======= #
+^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch) url script-response-body https://raw.githubusercontent.com/Maasea/sgmodule/refs/heads/master/Script/Youtube/youtube.response.js
+# ======= 通用广告请求 ======= #
+^https?:\/\/(www|s)\.youtube\.com\/api\/stats\/ads url reject-200
+^https?:\/\/(www|s)\.youtube\.com\/(pagead|ptracking) url reject-200
+^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext url reject-200
+
+
+# >>>>>>>>>>>>>>> ✅ W ✅ <<<<<<<<<<<<<<
+# > 威锋
+# hostname = api.wfdata.club
+^https?:\/\/api\.wfdata\.club\/v\d\/yesfeng\/(infoCenterAd|yesList) url reject
+# > 网易大神
+# hostname = god.game.163.com, *.god.game.163.com
+# ====== 开屏广告/启动页 ======
+^https?:\/\/god\.game\.163\.com\/api\/v\d\/(splash|startup|launch) url reject-200
+^https?:\/\/god\.game\.163\.com\/god\/v\d\/(startup|splash|boot) url reject-200
+# ====== 推荐流广告/Feed流商业活动 ======
+^https?:\/\/god\.game\.163\.com\/api\/v\d\/(recommend|feed|discover)\/(ads?|banner|card) url reject-dict
+^https?:\/\/god\.game\.163\.com\/api\/v\d\/(home|index|portal)\/(banner|promotion|activity) url reject-dict
+# ====== Banner/浮层活动/推广组件 ======
+^https?:\/\/god\.game\.163\.com\/god\/v\d\/(banner|float|activity|operation) url reject-200
+^https?:\/\/god\.game\.163\.com\/api\/v\d\/operation\/(popup|config|float) url reject-dict
+# ====== 其他广告兜底（降低误伤已做路径限制） ======
+^https?:\/\/god\.game\.163\.com\/api\/v\d\/.*(ad|advert|promotion|popup).* url reject-200
+# > 我爱卡社区管家
+# hostname = api.51credit.com
+^https?:\/\/api\.51credit\.com\/app\/popup\/appPopup url reject-dict
+^https?:\/\/api\.51credit\.com\/ks\/a\/list\? url reject-dict
+^https?:\/\/api\.51credit\.com\/bbs\/app\/api\/v\d\/topic\/chat url reject-dict
+
+
+# hostname，将对以下域名进行MITM（MAN-IN-THE-MIDDLE：中间人攻击）
+hostname = api.m.jd.com, ms.jr.jd.com, daojia.jd.com, *.jd.com, jpush.jd.com, dsp-x.jd.com, bdsp-x.jd.com, m.jr.jd.com, portal-portm.meituan.com, mall.meituan.com, i.waimai.meituan.com, gab.122.gov.cn, ad.12306.cn, mesu.apple.com, gdmf.apple.com, *.amap.com, mobile.cebbank.com, yghsh.cebbank.com, static.95508.com, mps.95508.com, www.cmbc.com.cn, rs.creditcard.cmbc.com.cn, midc.cdn-static.abchina.com.cn, enjoy.cdn-static.abchina.com, firefly.abchina.com.cn, lban.spdb.com.cn, wap.spdb.com.cn, webappcfg.paas.cmbchina.com, mbmodule-openapi.paas.cmbchina.com, wap.bank.ecitic.com, imcs.citicbank.com, ump.sz.creditcard.ecitic.com, m.creditcard.ecitic.com, creditcardapp.bankcomm.cn, creditcardapp.bankcomm.com, api.51credit.com, api.wfdata.club, *.pangolin-sdk-toutiao*.com, *.pglstatp-toutiao.com, -redirector.googlevideo.com, *.googlevideo.com, www.youtube.com, s.youtube.com, youtubei.googleapis.com, 91jable.top, 91jable.sbs, jable.cfd, jable1.com, jable888.com, jable888.net, jable1.net, jable1.art, jable1.nl, .jable.tv, en.jable.tv, jable.tv, missav.live, missav.ws, missav.ai, missav.com, *.god.game.163.com, amdc.m.taobao.com, acs.m.taobao.com, guide-acs.m.taobao.com, cn-acs.m.cainiao.com, acs.m.cainiao.com, poplayer.template.alibaba.com
+# >>>>>>>>>>>>>>> ✅ 1 ✅ <<<<<<<<<<<<<<
+# > 12123 交管12123去广告
+# hostname = gab.122.gov.cn
+^https?://gab.122.gov.cn/eapp/m/sysquery/adver$ url reject
+# > 12306 请在本地添加分流 host, ad.12306.cn, direct
+# hostname = ad.12306.cn
+^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList url script-analyze-echo-response https://github.com/ddgksf2013/Scripts/raw/master/12306.js
+
+
+# >>>>>>>>>>>>>>> ✅ A ✅ <<<<<<<<<<<<<<
+# > Apple
+# hostname = mesu.apple.com, gdmf.apple.com
+# iOS 正式版更新检测
+^https?:\/\/mesu\.apple\.com\/assets\/com_apple_MobileAsset_SoftwareUpdate\/com_apple_MobileAsset_SoftwareUpdate\.xml$ url reject
+# iOS Beta 更新检测
+^https?:\/\/mesu\.apple\.com\/assets\/com_apple_MobileAsset_SoftwareUpdate\/com_apple_MobileAsset_SoftwareUpdate_Beta\.xml$ url reject
+# 更新策略接口
+^https?:\/\/gdmf\.apple\.com\/v2\/(pmv|assets) url reject
+# > 阿里
+# hostname = amdc.m.taobao.com, acs.m.taobao.com, guide-acs.m.taobao.com, cn-acs.m.cainiao.com, acs.m.cainiao.com, poplayer.template.alibaba.com
+# 1. 阿里系 HTTPDNS 调度拦截（强制走系统 DNS，防止 App 绕过重写规则；保留 amdcopen 保障授权正常）
+^https?:\/\/amdc\.m\.taobao\.com\/amdc\/mobileDispatch url reject-200
+# 2. 淘宝 & 天猫：合并开屏广告、首焦弹窗、O2O 推广及通用广告接口
+^https?:\/\/(guide-)?acs\.m\.taobao\.com\/gw\/mtop\.(taobao|tmall)\.wireless\.home\.splash\.awesome\.get\/ url reject-dict
+^https?:\/\/(guide-)?acs\.m\.taobao\.com\/gw\/mtop\.(taobao\.ad\.|o2o\.ad\.(exposure|gateway)\.get\/) url reject-dict
+# 3. 阿里系全局 PopLayer 营销弹窗（淘宝、天猫、闲鱼、饿了么通用活动弹窗）
+^https?:\/\/poplayer\.template\.alibaba\.com\/.*\.json url reject-dict
+# 4. 闲鱼：合并开屏广告与信息流/弹窗广告接口
+^https?:\/\/(guide-)?acs\.m\.taobao\.com\/gw\/mtop\.(taobao\.idle\.home\.splash\.|idle\.ad\.) url reject-dict
+# 5. 菜鸟裹裹：合并开屏、信息流推广、搜索关键词推广及驿站广告（已避开取件码与物流引擎接口）
+^https?:\/\/(cn-)?acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.(guoguo\.nbnetflow\.ads\.(show|mshow)\.cn|adkeyword\.get\.cn|adx\.flyad\.getad|cncommunity\.my\.station\.query\.cn)\/ url reject-dict
+# 6. 饿了么：合并开屏广告与站内推广接口
+^https?:\/\/(guide-)?acs\.m\.taobao\.com\/gw\/mtop\.(alsc\.eleme\.miniapp\.splash\.|ele\.ad\.) url reject-dict
+
+
+# >>>>>>>>>>>>>>> ✅ G ✅ <<<<<<<<<<<<<<
+# > 高德地图
+# hostname = *.amap.com
+# 开屏广告与启动页推广
+^https?:\/\/.*\.amap\.com\/ws\/valueadded\/alimama\/splash_screen url reject-dict
+^https?:\/\/.*\.amap\.com\/ws\/faas\/amap-navigation\/main-page url reject-dict
+^https?:\/\/.*\.amap\.com\/ws\/aos\/perception\/publicTravel\/beforeNavi url reject-dict
+# 首页弹窗、营销活动与底部信息流
+^https?:\/\/.*\.amap\.com\/ws\/boss\/order_web\/.*_information url reject-200
+^https?:\/\/.*\.amap\.com\/ws\/shield\/search\/new_hotword url reject-dict
+^https?:\/\/.*\.amap\.com\/ws\/shield\/scene\/recommend url reject-dict
+^https?:\/\/.*\.amap\.com\/ws\/promotion-web\/resource url reject-dict
+^https?:\/\/.*\.amap\.com\/ws\/msgbox\/pull url reject-dict
+# 导航结束页推广与周边推荐
+^https?:\/\/.*\.amap\.com\/ws\/faas\/amap-navigation\/card-service-route-plan url reject-dict
+^https?:\/\/.*\.amap\.com\/ws\/shield\/dsp\/profile\/index\/nodefaasv3 url reject-dict
+# 第三方广告 SDK 与日志上报
+^https?:\/\/optimus-ads\.amap\.com\/ url reject-200
+^https?:\/\/page\.amap\.com\/.*\/ad\/ url reject-200
+^https?:\/\/logs\.amap\.com\/ws\/log\/upload url reject-200
+
+
+# >>>>>>>>>>>>>>> ✅ H ✅ <<<<<<<<<<<<<<
+# > 红果短剧 / 红果漫剧
+# hostname = *.pangolin-sdk-toutiao*.com, *.pglstatp-toutiao.com
+# 1. 仅拦截穿山甲 (Pangle) 独立第三方广告 SDK 拉取
+^https?:\/\/.*\.pangolin-sdk-toutiao.*\.com\/api\/ad\/union\/sdk\/get_ads\/ url reject-dict
+^https?:\/\/.*\.pangolin-sdk-toutiao.*\.com\/api\/ad\/union\/sdk\/stats\/ url reject-200
+^https?:\/\/.*\.pangolin-sdk-toutiao.*\.com\/api\/ad\/union\/sdk\/log\/ url reject-200
+# 2. 拦截穿山甲独立广告落地页与素材域名
+^https?:\/\/sf\d+-fe-tos\.pglstatp-toutiao\.com\/obj\/ad-pattern\/ url reject-200
+^https?:\/\/.*\.pglstatp-toutiao\.com\/.*\/ad\/ url reject-200
+
+
+# >>>>>>>>>>>>>>> ✅ J ✅ <<<<<<<<<<<<<<
+# > 京东系全能去广告重写（适配新版网关路径 & 参数乱序，零误杀）
+# hostname = api.m.jd.com, ms.jr.jd.com, daojia.jd.com, *.jd.com, jpush.jd.com
+# 1. 京东主站 & 京喜 - 新版开屏广告与启动预加载（兼容 /client.action 与 /api 路径）
+^https?:\/\/api\.m\.jd\.com\/(client\.action|api)\?.*functionId=(start|basicConfig|welcomeHome|queryMaterialAdverts)(&|$) url reject-dict
+# 2. 京东主站 - 首页浮窗、活动弹窗、搜索框热词推广与信息流广告（保留正常搜索与推荐）
+^https?:\/\/api\.m\.jd\.com\/(client\.action|api)\?.*functionId=(getTabHomeInfo|floatLayer|babelActivity|showMsg|queryPopup|searchBoxWord|stationPullService|uniformRecommend0|uniformRecommend6)(&|$) url reject-dict
+# 3. 京东金融 - 新版开屏、首页弹窗与悬浮推广挂件
+^https?:\/\/ms\.jr\.jd\.com\/gw\/generic\/(aladdin|base|uc)\/(new\/)?m\/(getSplashScreen|getLaunchAd|queryPopupInfo|getFloatIcon|queryAdInfo) url reject-dict
+# 4. 京东到家 - 启动开屏与首页弹窗
+^https?:\/\/daojia\.jd\.com\/client\?.*functionId=(startup\/getSplash|home\/popup)(&|$) url reject-dict
+# 5. 屏蔽隐私埋点、崩溃日志上报与推送遥测（降低后台耗电，不影响图片与订单）
+^https?:\/\/(mercury|uranus|mars)\.jd\.com\/log\.gif url reject-200
+^https?:\/\/\w+\.jddebug\.com\/diagnose url reject-200
+^https?:\/\/jpush\.jd\.com\/.*\/report url reject-200
+# > Jable
+# hostname = 91jable.top, 91jable.sbs, jable.cfd, jable1.com, jable888.com, jable888.net, jable1.net, jable1.art, jable1.nl, *.jable.tv, en.jable.tv, jable.tv
+^https?:\/\/(jable|(en|\w{2,3})\.jable)\.tv\/(?!(.*(\?mode|login|cdn-cgi|verify|auth|captch|(\.(js|css|jpg|jpeg|png|webp|gif|zip|woff|woff2|m3u8|mp4|mov|m4v|avi|mkv|flv|rmvb|wmv|rm|asf|asx|mp3|json|ico|otf|ttf))))).* url script-response-body https://limbopro.com/Adguard/Adblock4limbo.js
+# Jable_MultiDomain(优先维护jable.tv，其他为盗版镜像站或有添料)  
+^https?:\/\/(?:[a-zA-Z0-9-]+\.)*(?:91jable\.(?:top|sbs)|jable\.(?:cfd|tv)|jable1\.(?:com|net|art|nl)|jable888\.(?:com|net))\/(?!(?:.*\?(?:mode|login|cdn-cgi|verify|auth|captch)|.*\.(?:js|css|jpg|jpeg|png|webp|gif|zip|woff|woff2|m3u8|mp4|mov|m4v|avi|mkv|flv|rmvb|wmv|rm|asf|asx|mp3|json|ico|otf|ttf)$)).* url script-response-body https://limbopro.com/Adguard/Adblock4limbo.js
+
+
+# >>>>>>>>>>>>>>> ✅ M ✅ <<<<<<<<<<<<<<
+# > MissAv
+# hostname = missav.live, missav.ws, missav.ai, missav.com
+https://creative.live.missav\.(com|ai|ws)/widgets/Spot/lib.js url reject
+^https?:\/\/missav\.(ws|live|com|ai)\/(?!(.*(api|login|cdn-cgi|verify|auth|captch|(\.(js|css|jpg|jpeg|png|webp|gif|zip|woff|woff2|m3u8|mp4|mov|m4v|avi|mkv|flv|rmvb|wmv|rm|asf|asx|mp3|json|ico|otf|ttf))))).* url script-response-body https://limbopro.com/Adguard/Adblock4limbo.js
+# > 美团
+# hostname = portal-portm.meituan.com, mall.meituan.com, i.waimai.meituan.com
+# 1. 开屏广告与启动营销请求拦截（通过 horn 聚合请求和开屏接口过滤）
+^https?:\/\/portal-portm\.meituan\.com\/horn_ios\/mergeRequest url reject-dict
+^https?:\/\/mall\.meituan\.com\/api\/c\/homepage\/splash url reject-dict
+# 2. 首页领券悬浮红包、气泡广告与弹窗提示
+^https?:\/\/mall\.meituan\.com\/api\/c\/homepage\/bubble\/operate\/info url reject-dict
+# 3. 外卖/团购频道顶通、横幅与营销推广流 (DSP 资源)
+^https?:\/\/i\.waimai\.meituan\.com\/openh5\/homepage\/dsp\/resource\? url reject-dict
+# 4. 营销联盟与广告组件静态图片拦截
+^https?:\/\/p\d{1}\.meituan\.net\/(adunion|display|linglong|mmc|wmbanner)\/ url reject-img
+
+
+# >>>>>>>>>>>>>>> ✅ T ✅ <<<<<<<<<<<<<<
+
+
+# >>>>>>>>>>>>>>> ✅ Y ✅ <<<<<<<<<<<<<<
+# > 光大银行
+# hostname = mobile.cebbank.com, yghsh.cebbank.com
+^https?:\/\/mobile\.cebbank\.com\/cebclient\/ClientNoticeList url reject-200
+# > 广发银行
+# hostname = static.95508.com, mps.95508.com
+^https?:\/\/static\.95508\.com\/icppweb\/images\/modelMaterial\/accurate\/202\d{5}\/.*.(png|jpg) url reject-200
+^https?:\/\/static\.95508\.com\/icppweb\/images\/modelMaterial\/advertising\/202\d{5}\/.*.(png|jpg) url reject-200
+^https?:\/\/mps\.95508\.com\/mps\/club\/cardPortals\/adv\/\d{25}\.(png|jpg) url reject-img
+# > 发现精彩
+# hostname = static.95508.com
+# 开屏广告
+^https?:\/\/static\.95508\.com\/mmg\/images\/ads\/.+\/(.+1125?.+2436|.+%.+%|.+_.+_) url reject-dict
+^https?:\/\/static\.95508\.com\/mmg\/ciop\/sysabbr\/cmep\/images\/(apppopupads|popupads) url reject-dict
+# > 民生银行
+# hostname = www.cmbc.com.cn, rs.creditcard.cmbc.com.cn
+^https?:\/\/www\.cmbc\.com\.cn\/m\/image\/loadingpage\/ url reject-200
+^https?:\/\/www\.cmbc\.com\.cn\/m\/image\/banner\/.*.png url reject-200
+# > 农业银行
+# hostname = midc.cdn-static.abchina.com.cn, enjoy.cdn-static.abchina.com, firefly.abchina.com.cn
+# 1. 拦截 CDN 静态分发中心的文件/开屏广告图片（匹配路径更灵活）
+^https?:\/\/midc\.cdn-static\.abchina\.com\.cn\/distributecenterimg\/file\/download\/[a-zA-Z0-9_-]+ url reject
+# 2. 营销引擎 (yx-engine) 广告与推广弹窗拦截（采用负向断言白名单机制，保留核心UI组件）
+^https?:\/\/enjoy\.cdn-static\.abchina\.com\/yx-engine-web\/file\/download\/(?!(7dc2|fe96|cea3|06a8|1b11|d57b|6918|61db|2d58|aa23|8f1a|3e9c|4c2b)) url reject-200
+# 3. 拦截后台数据采集与用户行为埋点（萤火虫收集系统）
+^https?:\/\/firefly\.abchina\.com\.cn\/firefly-collection\/(Collect|upload|event) url reject-200
+# > 浦发银行
+# hostname = lban.spdb.com.cn, wap.spdb.com.cn
+^https?:\/\/lban\.spdb\.com\.cn\/mspmk-web-component\/getAdvList\.ah$ url reject
+^https?:\/\/lban\.spdb\.com\.cn\/mspmk-web-component\/getAdvertisementList\.ah url reject
+^https?:\/\/lban\.spdb\.com\.cn\/mspmk-web-component\/prefetchAdvList\.ah url reject
+^https?:\/\/wap\.spdb\.com\.cn\/mspmk-web-homeassist\/OpenScreenAdv\.ah$ url reject
+# > 招商银行
+# hostname = webappcfg.paas.cmbchina.com, mbmodule-openapi.paas.cmbchina.com
+# 开屏广告
+^https?:\/\/webappcfg\.paas\.cmbchina\.com\/v\d\/func\/getmarketconfig url reject-200
+# 首页横幅广告
+^https?:\/\/mbmodule-openapi\.paas\.cmbchina\.com\/graphic\/v2\/module\/graphic url reject-dict
+# > 掌上生活
+# hostname = mbasecc.bas.cmbchina.com, mbasecc.bcs.cmbchina.com, intellicc.bas.cmbchina.com, intellicc.bcs.cmbchina.com
+# 开屏广告
+^https?:\/\/mbasecc\.(bas|bcs)\.cmbchina\.com\/Edge\/api\/mlife\.clientface\.clientservice\.api\.advertiseService\/preCacheAdvertiseSec url reject-dict
+# 设置栏目内广告
+^https?:\/\/intellicc\.bas\.cmbchina\.com\/Edge\/api\/mlife\.intelli\.render\.api\.render\/getDynamicDataSec url reject
+# 首页随机弹窗
+^https?:\/\/intellicc\.bcs\.cmbchina\.com\/Edge\/api\/mlife\.intelli\.adrender\.api\.AdWork\/getAdsBySlotId url reject-dict
+# > 中国银行 缤纷生活
+# hostname = 
+^https?:\/\/mlife\.jf365\.boc\.cn\/AppPrj\/FirstPic\.do\?txnId=2PIC000001 url reject-200
+# > 中信银行
+# hostname = wap.bank.ecitic.com, imcs.citicbank.com
+^https?:\/\/wap.bank\.ecitic\.com:6443\/NMBFOServer\/cbframework\.do\?act=CUBEPAGEDATA url reject-200
+# 开屏广告
+^https:\/\/imcs\.citicbank\.com\/cloud\/([a-fA-F0-9]{32})\.(jpg|png) url reject
+^https?:\/\/imcs\.citicbank\.com\/cloud\/.+(1125.+2436|1242.+2688|750.+1638|563.+1218) url reject-dict
+# > 动卡空间
+# hostname = ump.sz.creditcard.ecitic.com, m.creditcard.ecitic.com
+^https?:\/\/ump\.sz\.creditcard\.ecitic\.com\/citiccard\/cm-ump\/ump-gateway\/ump-net-app\/ump-net-app\/adv url reject-dict
+^https?:\/\/m\.creditcard\.ecitic\.com\/citiccard\/mbk\/appspace-getway\/getWay\/dkkj-system-web\/system\/v\d\/init-config url reject-200
+# > 买单吧
+# hostname = creditcardapp.bankcomm.cn, creditcardapp.bankcomm.com, creditcard.bankcomm.cn, creditcard.bankcomm.com
+^https?:\/\/creditcard\.bankcomm\.(com|cn)\/tfimg\/public00\/M00\/[a-zA-Z0-9]{2}\/[a-zA-Z0-9]{2}\/[a-zA-Z0-9-]{30}\.(jpg|jpeg) url reject
+^https?:\/\/creditcardapp\.bankcomm\.(com|cn)\/mappweb_interface\/common\/(qryPopAds|qryLaunchAds)\.do url reject-200
+^https?:\/\/creditcardapp\.bankcomm\.(com|cn)\/rcg\/index\.html\?callbackurl=rcg\/index\.html&orclogin=1& url script-response-body https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/mdb.js
+^https?:\/\/creditcardapp\.bankcomm\.(com|cn)\/mappweb_interaction\/appInfo\/appNewestVersion url reject-200
+# > Youtube
+# hostname = -redirector*.googlevideo.com,*.googlevideo.com,www.youtube.com,s.youtube.com,youtubei.googleapis.com
+# ======= 视频广告请求 ======= #
+(^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?)&ctier=L(&.+?),ctier,(.+) url 302 $1$2$3
+^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?)).+&oad url reject-200
+# ======= 视频PIP|后台播放|瀑布流|搜索页|播放页|短视频|贴片广告  ======= #
+^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch) url script-response-body https://raw.githubusercontent.com/Maasea/sgmodule/refs/heads/master/Script/Youtube/youtube.response.js
+# ======= 通用广告请求 ======= #
+^https?:\/\/(www|s)\.youtube\.com\/api\/stats\/ads url reject-200
+^https?:\/\/(www|s)\.youtube\.com\/(pagead|ptracking) url reject-200
+^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext url reject-200
+
+
+# >>>>>>>>>>>>>>> ✅ W ✅ <<<<<<<<<<<<<<
+# > 威锋
+# hostname = api.wfdata.club
+^https?:\/\/api\.wfdata\.club\/v\d\/yesfeng\/(infoCenterAd|yesList) url reject
+# > 网易大神
+# hostname = god.game.163.com, *.god.game.163.com
+# ====== 开屏广告/启动页 ======
+^https?:\/\/god\.game\.163\.com\/api\/v\d\/(splash|startup|launch) url reject-200
+^https?:\/\/god\.game\.163\.com\/god\/v\d\/(startup|splash|boot) url reject-200
+# ====== 推荐流广告/Feed流商业活动 ======
+^https?:\/\/god\.game\.163\.com\/api\/v\d\/(recommend|feed|discover)\/(ads?|banner|card) url reject-dict
+^https?:\/\/god\.game\.163\.com\/api\/v\d\/(home|index|portal)\/(banner|promotion|activity) url reject-dict
+# ====== Banner/浮层活动/推广组件 ======
+^https?:\/\/god\.game\.163\.com\/god\/v\d\/(banner|float|activity|operation) url reject-200
+^https?:\/\/god\.game\.163\.com\/api\/v\d\/operation\/(popup|config|float) url reject-dict
+# ====== 其他广告兜底（降低误伤已做路径限制） ======
+^https?:\/\/god\.game\.163\.com\/api\/v\d\/.*(ad|advert|promotion|popup).* url reject-200
+# > 我爱卡社区管家
+# hostname = api.51credit.com
+^https?:\/\/api\.51credit\.com\/app\/popup\/appPopup url reject-dict
+^https?:\/\/api\.51credit\.com\/ks\/a\/list\? url reject-dict
+^https?:\/\/api\.51credit\.com\/bbs\/app\/api\/v\d\/topic\/chat url reject-dict
+
+
+# hostname，将对以下域名进行MITM（MAN-IN-THE-MIDDLE：中间人攻击）
+hostname = api.m.jd.com, ms.jr.jd.com, daojia.jd.com, *.jd.com, jpush.jd.com, dsp-x.jd.com, bdsp-x.jd.com, m.jr.jd.com, portal-portm.meituan.com, mall.meituan.com, i.waimai.meituan.com, gab.122.gov.cn, ad.12306.cn, mesu.apple.com, gdmf.apple.com, *.amap.com, mobile.cebbank.com, yghsh.cebbank.com, static.95508.com, mps.95508.com, www.cmbc.com.cn, rs.creditcard.cmbc.com.cn, midc.cdn-static.abchina.com.cn, enjoy.cdn-static.abchina.com, firefly.abchina.com.cn, lban.spdb.com.cn, wap.spdb.com.cn, webappcfg.paas.cmbchina.com, mbmodule-openapi.paas.cmbchina.com, wap.bank.ecitic.com, imcs.citicbank.com, ump.sz.creditcard.ecitic.com, m.creditcard.ecitic.com, creditcardapp.bankcomm.cn, creditcardapp.bankcomm.com, api.51credit.com, api.wfdata.club, *.pangolin-sdk-toutiao*.com, *.pglstatp-toutiao.com, -redirector.googlevideo.com, *.googlevideo.com, www.youtube.com, s.youtube.com, youtubei.googleapis.com, 91jable.top, 91jable.sbs, jable.cfd, jable1.com, jable888.com, jable888.net, jable1.net, jable1.art, jable1.nl, .jable.tv, en.jable.tv, jable.tv, missav.live, missav.ws, missav.ai, missav.com, *.god.game.163.com, amdc.m.taobao.com, acs.m.taobao.com, guide-acs.m.taobao.com, cn-acs.m.cainiao.com, acs.m.cainiao.com, poplayer.template.alibaba.com

@@ -839,6 +839,7 @@ const serviceConfigs = [
       'RULE-SET,category-ads,AdBlock',
       'RULE-SET,Advertising,AdBlock',
       'RULE-SET,217heidai,AdBlock',
+    ],
   },
   ...regionServiceConfigs,
 ];

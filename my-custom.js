@@ -1,4 +1,4 @@
-// flclash.js
+// my-custom.js
 // 这里专门存放你的自定义修改，原作者怎么更新都不会影响到这里
 function applyMyCustom(config) {
   if (!config['rule-providers']) {

@@ -101,16 +101,15 @@
 https://creative.live.missav\.(com|ai|ws)/widgets/Spot/lib.js url reject
 ^https?:\/\/missav\.(ws|live|com|ai)\/(?!(.*(api|login|cdn-cgi|verify|auth|captch|(\.(js|css|jpg|jpeg|png|webp|gif|zip|woff|woff2|m3u8|mp4|mov|m4v|avi|mkv|flv|rmvb|wmv|rm|asf|asx|mp3|json|ico|otf|ttf))))).* url script-response-body https://limbopro.com/Adguard/Adblock4limbo.js
 # > 美团
-# hostname = portal-portm.meituan.com, mall.meituan.com, i.waimai.meituan.com
-# 1. 开屏广告与启动营销请求拦截（通过 horn 聚合请求和开屏接口过滤）
-^https?:\/\/portal-portm\.meituan\.com\/horn_ios\/mergeRequest url reject-dict
-^https?:\/\/mall\.meituan\.com\/api\/c\/homepage\/splash url reject-dict
-# 2. 首页领券悬浮红包、气泡广告与弹窗提示
-^https?:\/\/mall\.meituan\.com\/api\/c\/homepage\/bubble\/operate\/info url reject-dict
-# 3. 外卖/团购频道顶通、横幅与营销推广流 (DSP 资源)
-^https?:\/\/i\.waimai\.meituan\.com\/openh5\/homepage\/dsp\/resource\? url reject-dict
-# 4. 营销联盟与广告组件静态图片拦截
-^https?:\/\/p\d{1}\.meituan\.net\/(adunion|display|linglong|mmc|wmbanner)\/ url reject-img
+# hostname = mall.meituan.com, i.waimai.meituan.com, p0.meituan.net, p1.meituan.net
+# 1. 开屏广告接口（已移除高危 horn_ios/mergeRequest 防止破坏 App 动态配置）
+^https?:\/\/mall\.meituan\.com\/api\/c\/homepage\/splash(\?|$) url reject-dict
+# 2. 首页领券悬浮红包、气泡广告与营销弹窗
+^https?:\/\/mall\.meituan\.com\/api\/c\/homepage\/bubble\/operate\/info(\?|$) url reject-dict
+# 3. 外卖/团购频道 DSP 营销推广资源（兼容带参及无参请求）
+^https?:\/\/i\.waimai\.meituan\.com\/openh5\/homepage\/dsp\/resource(\?|$) url reject-dict
+# 4. 纯广告联盟与推广展示静态图（保留 mmc/wmbanner/linglong 防止外卖与团购页面裂图）
+^https?:\/\/p[01]\.meituan\.net\/(adunion|display)\/ url reject-img
 
 
 # >>>>>>>>>>>>>>> ✅ P ✅ <<<<<<<<<<<<<<
@@ -203,7 +202,8 @@ https://creative.live.missav\.(com|ai|ws)/widgets/Spot/lib.js url reject
 # >>>>>>>>>>>>>>> ✅ W ✅ <<<<<<<<<<<<<<
 # > 威锋
 # hostname = api.wfdata.club
-^https?:\/\/api\.wfdata\.club\/v\d\/yesfeng\/(infoCenterAd|yesList) url reject
+# 信息中心广告及推广列表拦截
+^https?:\/\/api\.wfdata\.club\/v\d+\/yesfeng\/(infoCenterAd|yesList)(\?|$) url reject-dict
 # > 网易大神
 # hostname = god.game.163.com, *.god.game.163.com, nex.163.com, g1.163.com
 # ====== 1. 开屏广告/启动页（使用 reject-dict 避免客户端超时卡顿） ======
@@ -218,9 +218,10 @@ https://creative.live.missav\.(com|ai|ws)/widgets/Spot/lib.js url reject
 ^https?:\/\/god\.game\.163\.com\/api\/v\d+\/.*\/(ads?|advert|ad_info|ad_config)(\/|$|\?) url reject-dict
 # > 我爱卡社区管家
 # hostname = api.51credit.com
-^https?:\/\/api\.51credit\.com\/app\/popup\/appPopup url reject-dict
-^https?:\/\/api\.51credit\.com\/ks\/a\/list\? url reject-dict
-^https?:\/\/api\.51credit\.com\/bbs\/app\/api\/v\d\/topic\/chat url reject-dict
+# 1. 启动/首页强干扰弹窗
+^https?:\/\/api\.51credit\.com\/app\/popup\/appPopup(\?|$) url reject-dict
+# 2. 推广/信息流广告列表（兼容带参及无参请求）
+^https?:\/\/api\.51credit\.com\/ks\/a\/list(\?|$) url reject-dict
 
 
 # hostname，将对以下域名进行MITM（MAN-IN-THE-MIDDLE：中间人攻击）

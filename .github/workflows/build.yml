@@ -5,7 +5,7 @@ on:
     - cron: '0 0 * * *'
   push:
     paths:
-      - 'flclash.js'
+      - 'my-custom.js'
   workflow_dispatch:
 
 permissions:
@@ -27,7 +27,7 @@ jobs:
           sed -i 's/function main(/function upstreamMain(/g' upstream.js
           cat upstream.js > FlPro.js
           echo -e "\n\n" >> FlPro.js
-          cat flclash.js >> FlPro.js
+          cat my-custom.js >> FlPro.js
           cat << 'EOF' >> FlPro.js
 
           function main(config) {

@@ -23,20 +23,20 @@
 # 更新策略接口
 ^https?:\/\/gdmf\.apple\.com\/v2\/(pmv|assets) url reject
 # > 阿里
-# hostname = amdc.m.taobao.com, acs.m.taobao.com, guide-acs.m.taobao.com, cn-acs.m.cainiao.com, acs.m.cainiao.com, poplayer.template.alibaba.com
-# 1. 阿里系 HTTPDNS 调度拦截（强制走系统 DNS，防止 App 绕过重写规则；保留 amdcopen 保障授权正常）
-^https?:\/\/amdc\.m\.taobao\.com\/amdc\/mobileDispatch url reject-200
+# hostname = amdc.m.taobao.com, acs.m.taobao.com, guide-acs.m.taobao.com, cn-acs.m.cainiao.com, acs.m.cainiao.com, https://goofish.com, acs.m.ele.me, poplayer.template.alibaba.com
+# 1. 阿里系 HTTPDNS 调度拦截（强制降级走系统 DNS，防止绕过重写规则）
+^https?:\/\/amdc\.m\.taobao\.com\/amdc\/mobileDispatch url reject-dict
 # 2. 淘宝 & 天猫：合并开屏广告、首焦弹窗、O2O 推广及通用广告接口
 ^https?:\/\/(guide-)?acs\.m\.taobao\.com\/gw\/mtop\.(taobao|tmall)\.wireless\.home\.splash\.awesome\.get\/ url reject-dict
 ^https?:\/\/(guide-)?acs\.m\.taobao\.com\/gw\/mtop\.(taobao\.ad\.|o2o\.ad\.(exposure|gateway)\.get\/) url reject-dict
 # 3. 阿里系全局 PopLayer 营销弹窗（淘宝、天猫、闲鱼、饿了么通用活动弹窗）
 ^https?:\/\/poplayer\.template\.alibaba\.com\/.*\.json url reject-dict
 # 4. 闲鱼：合并开屏广告与信息流/弹窗广告接口
-^https?:\/\/(guide-)?acs\.m\.taobao\.com\/gw\/mtop\.(taobao\.idle\.home\.splash\.|idle\.ad\.) url reject-dict
-# 5. 菜鸟裹裹：合并开屏、信息流推广、搜索关键词推广及驿站广告（已避开取件码与物流引擎接口）
-^https?:\/\/(cn-)?acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.(guoguo\.nbnetflow\.ads\.(show|mshow)\.cn|adkeyword\.get\.cn|adx\.flyad\.getad|cncommunity\.my\.station\.query\.cn)\/ url reject-dict
+^https?:\/\/((guide-)?acs\.m\.taobao\.com|acs\.m\.goofish\.com)\/gw\/mtop\.(taobao\.idle\.home\.splash\.|idle\.ad\.) url reject-dict
+# 5. 菜鸟裹裹：合并开屏、信息流推广及搜索关键词推广（已避开取件码与驿站核心接口）
+^https?:\/\/(cn-)?acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.(guoguo\.nbnetflow\.ads\.(show|mshow)\.cn|adkeyword\.get\.cn|adx\.flyad\.getad)\/ url reject-dict
 # 6. 饿了么：合并开屏广告与站内推广接口
-^https?:\/\/(guide-)?acs\.m\.taobao\.com\/gw\/mtop\.(alsc\.eleme\.miniapp\.splash\.|ele\.ad\.) url reject-dict
+^https?:\/\/((guide-)?acs\.m\.taobao\.com|acs\.m\.ele\.me)\/gw\/mtop\.(alsc\.eleme\.miniapp\.splash\.|ele\.ad\.) url reject-dict
 
 
 # >>>>>>>>>>>>>>> ✅ G ✅ <<<<<<<<<<<<<<

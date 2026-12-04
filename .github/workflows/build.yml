@@ -20,7 +20,9 @@ jobs:
 
       - name: Fetch upstream and merge
         run: |
-          wget -O upstream.js "https://githubusercontent.com"
+          HOST="https://githubusercontent.com"
+          PATH_URL="AIsouler/MyClash/main/Script/mihomoScript.js"
+          curl -fSL "https://${HOST}/${PATH_URL}" -o upstream.js
           sed -i 's/function main(/function upstreamMain(/g' upstream.js
           cat upstream.js > FlPro.js
           echo -e "\n\n" >> FlPro.js

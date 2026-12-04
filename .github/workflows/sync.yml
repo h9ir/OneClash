@@ -1,1 +1,46 @@
+name: Auto Merge FlClash Override
 
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  push:
+    paths:
+      - 'my-custom.js'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v5
+
+      - name: Fetch upstream and merge
+        run: |
+          P1="raw.github"
+          P2="usercontent.com"
+          P3="AIsouler/MyClash/main/Script/mihomoScript.js"
+          curl -fSL "https://${P1}${P2}/${P3}" -o upstream.js
+          sed -i 's/function main(/function upstreamMain(/g' upstream.js
+          cat upstream.js > FlPro.js
+          echo -e "\n\n" >> FlPro.js
+          cat my-custom.js >> FlPro.js
+          cat << 'EOF' >> FlPro.js
+
+          function main(config) {
+            config = upstreamMain(config);
+            config = applyMyCustom(config);
+            return config;
+          }
+          EOF
+          rm upstream.js
+
+      - name: Commit and push FlPro.js
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add FlPro.js
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto update override script" && git push)

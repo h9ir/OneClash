@@ -19,10 +19,8 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Fetch upstream and merge
-        env:
-          UPSTREAM_URL: "https://githubusercontent.com"
         run: |
-          curl -sL "$UPSTREAM_URL" -o upstream.js
+          curl -fSL --retry 3 "https://githubusercontent.com" -o upstream.js
           sed -i 's/function main(/function upstreamMain(/g' upstream.js
           cat upstream.js > FlPro.js
           echo -e "\n\n" >> FlPro.js

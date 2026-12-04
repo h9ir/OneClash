@@ -2282,12 +2282,12 @@ function applyMyCustom(config) {
   Object.assign(config['rule-providers'], {
     Advertising: {
       ...ruleProviderCommonDomain,
-      url: 'https://fastly.js' + 'delivr.net/gh/https://github.com/666OS/rules/raw/release/mihomo/domain/Advertising.mrs',
+      url: 'https://github.com/666OS/rules/raw/release/mihomo/domain/Advertising.mrs',
       path: './ruleset/Advertising.mrs',
     },
     '217heidai': {
       ...ruleProviderCommonDomain,
-      url: 'https://fastly.js' + 'delivr.net/gh/https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblockmihomo.mrs',
+      url: 'https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblockmihomo.mrs',
       path: './ruleset/217heidai.mrs',
     },
   });

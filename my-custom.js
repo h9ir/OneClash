@@ -13,7 +13,7 @@ function applyMyCustom(config) {
     },
     '217heidai': {
       ...ruleProviderCommonDomain,
-      url: 'https://githubusercontent.com',
+      url: 'https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblockmihomo.mrs',
       path: './ruleset/217heidai.mrs',
     },
   });

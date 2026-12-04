@@ -63,14 +63,12 @@
 
 # >>>>>>>>>>>>>>> ✅ H ✅ <<<<<<<<<<<<<<
 # > 红果短剧 / 红果漫剧
-# hostname = *.pangolin-sdk-toutiao*.com, *.pglstatp-toutiao.com
-# 1. 仅拦截穿山甲 (Pangle) 独立第三方广告 SDK 拉取
-^https?:\/\/.*\.pangolin-sdk-toutiao.*\.com\/api\/ad\/union\/sdk\/get_ads\/ url reject-dict
-^https?:\/\/.*\.pangolin-sdk-toutiao.*\.com\/api\/ad\/union\/sdk\/stats\/ url reject-200
-^https?:\/\/.*\.pangolin-sdk-toutiao.*\.com\/api\/ad\/union\/sdk\/log\/ url reject-200
-# 2. 拦截穿山甲独立广告落地页与素材域名
+# hostname = *.pangolin-sdk-toutiao.com, *.pangolin-sdk-toutiao-b.com, *.pangolin-sdk-toutiao1.com, sf*-fe-tos.pglstatp-toutiao.com
+# 1. 仅精准拦截穿山甲 (Pangle) 独立广告接口（保留字节业务接口，不影响剧集预约与播放）
+^https?:\/\/.*\.pangolin-sdk-toutiao(-b|1)?\.com\/api\/ad\/union\/sdk\/get_ads(\/|\?|$) url reject-dict
+^https?:\/\/.*\.pangolin-sdk-toutiao(-b|1)?\.com\/api\/ad\/union\/sdk\/(stats|log)(\/|\?|$) url reject-dict
+# 2. 仅拦截明确的穿山甲广告模板素材（移除宽泛的 /*/ad/ 路径，恢复新剧预约组件渲染）
 ^https?:\/\/sf\d+-fe-tos\.pglstatp-toutiao\.com\/obj\/ad-pattern\/ url reject-200
-^https?:\/\/.*\.pglstatp-toutiao\.com\/.*\/ad\/ url reject-200
 
 
 # >>>>>>>>>>>>>>> ✅ J ✅ <<<<<<<<<<<<<<

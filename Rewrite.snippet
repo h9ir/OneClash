@@ -42,23 +42,17 @@
 # >>>>>>>>>>>>>>> ✅ G ✅ <<<<<<<<<<<<<<
 # > 高德地图
 # hostname = *.amap.com
-# 开屏广告与启动页推广
-^https?:\/\/.*\.amap\.com\/ws\/valueadded\/alimama\/splash_screen url reject-dict
-^https?:\/\/.*\.amap\.com\/ws\/aos\/perception\/publicTravel\/beforeNavi url reject-dict
-^https?:\/\/.*\.amap\.com\/ws\/shield\/frogserver\/aocs\/updatable\/ url reject-dict
-# 首页弹窗、营销活动与搜索热词
-^https?:\/\/.*\.amap\.com\/ws\/boss\/order_web\/.*_information url reject-200
-^https?:\/\/.*\.amap\.com\/ws\/shield\/search\/new_hotword url reject-dict
-^https?:\/\/.*\.amap\.com\/ws\/shield\/scene\/recommend url reject-dict
-^https?:\/\/.*\.amap\.com\/ws\/promotion-web\/resource url reject-dict
-^https?:\/\/.*\.amap\.com\/ws\/faas\/amap-navigation\/usr-profile-fc\/ url reject-dict
-# 导航结束页推广与个人页营销
-^https?:\/\/.*\.amap\.com\/ws\/faas\/amap-navigation\/card-service-route-plan url reject-dict
-^https?:\/\/.*\.amap\.com\/ws\/shield\/dsp\/profile\/index\/nodefaasv3 url reject-dict
-# 第三方广告 SDK 与日志上报
-^https?:\/\/optimus-ads\.amap\.com\/ url reject-200
+# 1. 开屏广告（阿里妈妈开屏接口，零误伤）
+^https?:\/\/.*\.amap\.com\/ws\/valueadded\/alimama\/splash_screen(\/|\?|$) url reject-dict
+# 2. 搜索框热词榜与无用场景推荐弹窗（保留正常地点搜索联想）
+^https?:\/\/.*\.amap\.com\/ws\/shield\/search\/new_hotword(\/|\?|$) url reject-dict
+^https?:\/\/.*\.amap\.com\/ws\/shield\/scene\/recommend(\/|\?|$) url reject-dict
+# 3. 首页营销弹窗与活动资源（若需抢打车券可注释此条）
+^https?:\/\/.*\.amap\.com\/ws\/promotion-web\/resource(\/|\?|$) url reject-dict
+# 4. 独立广告 SDK 与行为日志上报（使用 reject-dict 避免解析报错）
+^https?:\/\/optimus-ads\.amap\.com\/ url reject-dict
 ^https?:\/\/page\.amap\.com\/.*\/ad\/ url reject-200
-^https?:\/\/logs\.amap\.com\/ws\/log\/upload url reject-200
+^https?:\/\/logs\.amap\.com\/ws\/log\/upload(\/|\?|$) url reject-dict
 
 
 # >>>>>>>>>>>>>>> ✅ H ✅ <<<<<<<<<<<<<<

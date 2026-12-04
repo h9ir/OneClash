@@ -24,10 +24,10 @@ jobs:
         run: |
           curl -sL "$UPSTREAM_URL" -o upstream.js
           sed -i 's/function main(/function upstreamMain(/g' upstream.js
-          cat upstream.js > dist.js
-          echo -e "\n\n" >> dist.js
-          cat flclash.js >> dist.js
-          cat << 'EOF' >> dist.js
+          cat upstream.js > FlPro.js
+          echo -e "\n\n" >> FlPro.js
+          cat flclash.js >> FlPro.js
+          cat << 'EOF' >> FlPro.js
 
           function main(config) {
             config = upstreamMain(config);
@@ -37,9 +37,9 @@ jobs:
           EOF
           rm upstream.js
 
-      - name: Commit and push dist.js
+      - name: Commit and push FlPro.js
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add dist.js
+          git add FlPro.js
           git diff --quiet && git diff --staged --quiet || (git commit -m "Auto update override script" && git push)

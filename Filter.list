@@ -5,57 +5,137 @@
 
 
 # >>>>>>>>>>>>>>> ✅ 1 ✅ <<<<<<<<<<<<<<
-# > 12123
-host-suffix, v3.fstats.xyz, reject
-host-suffix, wss.haoyundmn.com, reject
-host-suffix, new.xiongzhangad.com, reject
-host-suffix, alexametrics.com, reject
-host-keyword, in-page-push, reject
+# > 交管12123
+# 说明：仅拦截明确的第三方统计与广告域名，移除宽泛关键词与潜在长连接误伤项
+# 1. 广告与统计分析域名
+HOST,v3.fstats.xyz,REJECT
+HOST,new.xiongzhangad.com,REJECT
+HOST-SUFFIX,alexametrics.com,REJECT
 
 
 # >>>>>>>>>>>>>>> ✅ A ✅ <<<<<<<<<<<<<<
 # > Apple
-host, advertising.apple.com, reject
-host, api-adservices.apple.com, reject
-host, apple.comscoreresearch.com, reject
-host, banners.itunes.apple.com, reject
-host, iad.apple.com, reject
-host, iadcontent.apple.com, reject
-host, iadctest.qwapi.com, reject
-host, iadmoo.apple.com, reject
-host, iadworkbench.apple.com, reject
-host, launch.apple.com, reject
-host, metrics.apple.com, reject
-host, qwapi.apple.com, reject
-host, securemetrics.apple.com, reject
-host, webproxy-advp.iad-apple.com, reject
-host, webproxy-advp.iad-apple.com.akadns.net, reject
-host-suffix, advp.apple.com, reject
-host-suffix, iadsdk.apple.com, reject
+# 说明：保留搜索广告、iAd/AdServices 及 metrics 统计拦截；移除高危 launch.apple.com 与底层 CDN 别名
+# 1. Apple Search Ads / iAd / 横幅推广
+HOST,advertising.apple.com,REJECT
+HOST,api-adservices.apple.com,REJECT
+HOST,banners.itunes.apple.com,REJECT
+HOST,iad.apple.com,REJECT
+HOST,iadcontent.apple.com,REJECT
+HOST,iadmoo.apple.com,REJECT
+HOST,iadworkbench.apple.com,REJECT
+HOST,webproxy-advp.iad-apple.com,REJECT
+HOST-SUFFIX,advp.apple.com,REJECT
+HOST-SUFFIX,iadsdk.apple.com,REJECT
+# 2. 苹果分析与第三方统计上报（降低遥测上报，不影响 iCloud、App Store 下载与推送）
+HOST,apple.comscoreresearch.com,REJECT
+HOST,metrics.apple.com,REJECT
+HOST,securemetrics.apple.com,REJECT
 
 
 # >>>>>>>>>>>>>>> ✅ D ✅ <<<<<<<<<<<<<<
-# > 抖音
-host-keyword, bds.snssdk.com, reject
-host-keyword, p3.pstatp.com, reject
+# > 抖音系 / 字节系
+# 1. 字节系 HTTPDNS 调度拦截（防止客户端通过 HTTPDNS 绕过本地分流与重写规则）
+HOST,dig.bdurl.net,REJECT
+HOST-SUFFIX,httpdns.bytedance.com,REJECT
+# 2. 抖音及字节系独立广告投放与穿山甲广告 SDK 域名（不影响抖音主视频流与直播）
+HOST,bds.snssdk.com,REJECT
+HOST,tnc3-aliec2.snssdk.com,REJECT
+HOST-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+HOST-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+HOST-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
+HOST-SUFFIX,pangolin.snssdk.com,REJECT
+HOST-SUFFIX,pglstatp-toutiao.com,REJECT
+# 3. 广告追踪、行为埋点与遥测日志域名（降低后台唤醒耗电，不影响账号风控与播放）
+HOST,log.snssdk.com,REJECT
+HOST,mon.snssdk.com,REJECT
+HOST,mssdk.snssdk.com,REJECT
+HOST-SUFFIX,applog.bytedance.com,REJECT
+HOST-SUFFIX,mcs.snssdk.com,REJECT
+HOST-SUFFIX,toblog.ctobsnssdk.com,REJECT
 
 
 # >>>>>>>>>>>>>>> ✅ Y ✅ <<<<<<<<<<<<<<
-# > 光大银行 阳光惠生活
-host-keyword, talk.bz.getui.com, reject
-# > 民生银行
-host-keyword, cm-10-134.getui.com, reject
-host-keyword, sdk.open.talk.getui.com, reject
-host-keyword, cm-10-35.getui.com, reject
-host-keyword, c-hzgt2.getui.com, reject
-# > 中信银行
-host-suffix, sis.jpush.io, reject
-host-suffix, s.jpush.cn, reject
-host-suffix, jpush.cn, reject
-host-suffix, im64.jpush.cn, reject
-host-suffix, im.jpush.cn, reject
-host-suffix, jpush.html5.qq.com, reject
-# > 买单吧
-host-suffix, c-hzgt2.getui.com, reject
-host-suffix, c-hzgt2.getui.com, reject
-host-suffix, gs.getui.com, reject
+# > 国内主流银行及信用卡
+# 覆盖：工行、农行、中行、建行、交行/买单吧、招行/掌上生活、光大/阳光惠生活、民生、中信/动卡空间、平安口袋银行、浦发/浦大喜奔、广发/发现精彩、兴业/兴业生活、江西银行、中原银行
+# 1. 银行系通用商业广告、埋点统计与行为追踪 SDK（不阻断动账推送，仅屏蔽统计与广告拉取）
+HOST,ad.12306.cn,REJECT
+HOST-SUFFIX,ad.richinfo.cn,REJECT
+HOST-SUFFIX,ad-sdk.richinfo.cn,REJECT
+HOST-SUFFIX,stat.jpush.cn,REJECT
+HOST-SUFFIX,stats.jpush.cn,REJECT
+HOST-SUFFIX,report.jpush.cn,REJECT
+HOST-SUFFIX,sis.jpush.io,REJECT
+HOST-SUFFIX,jpush.html5.qq.com,REJECT
+HOST-SUFFIX,log.getui.com,REJECT
+HOST-SUFFIX,gs.getui.com,REJECT
+HOST-SUFFIX,b-gtc.getui.net,REJECT
+HOST-SUFFIX,c-hzgt2.getui.com,REJECT
+HOST-SUFFIX,sdk.open.talk.getui.com,REJECT
+HOST-SUFFIX,talk.bz.getui.com,REJECT
+HOST-SUFFIX,sensorsdata.cn,REJECT
+HOST-SUFFIX,growingio.com,REJECT
+# 2. 工商银行（中国工商银行 / 工银e生活）
+HOST,ad.icbc.com.cn,REJECT
+HOST,ads.icbc.com.cn,REJECT
+HOST-SUFFIX,track.icbc.com.cn,REJECT
+# 3. 农业银行（中国农业银行）
+HOST,ad.abchina.com,REJECT
+HOST,ad.abchina.com.cn,REJECT
+HOST-SUFFIX,log.abchina.com.cn,REJECT
+# 4. 中国银行（中国银行 / 缤纷生活）
+HOST,ad.boc.cn,REJECT
+HOST,ads.boc.cn,REJECT
+HOST-SUFFIX,log.boc.cn,REJECT
+# 5. 建设银行（中国建设银行 / 建行生活）
+HOST,ad.ccb.com,REJECT
+HOST,ads.ccb.com,REJECT
+HOST-SUFFIX,log.ccb.com,REJECT
+HOST-SUFFIX,stat.ccb.com,REJECT
+# 6. 交通银行（交通银行 / 买单吧）
+HOST,ad.bankcomm.com,REJECT
+HOST,ads.bankcomm.com,REJECT
+HOST-SUFFIX,log.bankcomm.com,REJECT
+# 7. 招商银行（招商银行 / 掌上生活）
+HOST,ad.cmbchina.com,REJECT
+HOST,ads.cmbchina.com,REJECT
+HOST-SUFFIX,log.cmbchina.com,REJECT
+HOST-SUFFIX,stat.cmbchina.com,REJECT
+# 8. 光大银行（光大银行 / 阳光惠生活）
+HOST,ad.cebbank.com,REJECT
+HOST,ads.cebbank.com,REJECT
+HOST-SUFFIX,log.cebbank.com,REJECT
+# 9. 民生银行（民生银行 / 全民生活）
+HOST,ad.cmbc.com.cn,REJECT
+HOST,ads.cmbc.com.cn,REJECT
+HOST-SUFFIX,log.cmbc.com.cn,REJECT
+# 10. 中信银行（中信银行 / 动卡空间）
+HOST,ad.citicbank.com,REJECT
+HOST,ads.citicbank.com,REJECT
+HOST-SUFFIX,log.citicbank.com,REJECT
+HOST-SUFFIX,stat.ecitic.com,REJECT
+# 11. 平安银行（平安口袋银行）
+HOST,ad.pingan.com,REJECT
+HOST,ads.pingan.com,REJECT
+HOST-SUFFIX,log.pingan.com,REJECT
+HOST-SUFFIX,ad-sdk.pingan.com,REJECT
+# 12. 浦发银行（浦发银行 / 浦大喜奔）
+HOST,ad.spdb.com.cn,REJECT
+HOST,ads.spdb.com.cn,REJECT
+HOST-SUFFIX,log.spdb.com.cn,REJECT
+# 13. 广发银行（广发银行 / 发现精彩）
+HOST,ad.cgbchina.com.cn,REJECT
+HOST,ads.cgbchina.com.cn,REJECT
+HOST-SUFFIX,log.cgbchina.com.cn,REJECT
+# 14. 兴业银行（兴业银行 / 兴业生活）
+HOST,ad.cib.com.cn,REJECT
+HOST,ads.cib.com.cn,REJECT
+HOST-SUFFIX,log.cib.com.cn,REJECT
+# 15. 江西银行
+HOST,ad.jx-bank.com,REJECT
+HOST,ads.jx-bank.com,REJECT
+HOST-SUFFIX,log.jx-bank.com,REJECT
+# 16. 中原银行
+HOST,ad.zybank.com.cn,REJECT
+HOST,ads.zybank.com.cn,REJECT
+HOST-SUFFIX,log.zybank.com.cn,REJECT

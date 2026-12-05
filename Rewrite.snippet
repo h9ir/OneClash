@@ -114,6 +114,18 @@ https://creative.live.missav\.(com|ai|ws)/widgets/Spot/lib.js url reject
 
 
 # >>>>>>>>>>>>>>> ✅ Y ✅ <<<<<<<<<<<<<<
+# > 云闪付
+# hostname = ads.95516.com, switch.cup.com.cn, upcgw.95516.com
+# 说明：仅拦截独立广告网关与开屏/悬浮广告接口，完全避开付款码、乘车码、转账及优惠券核心业务
+# 1. 云闪付独立广告投放网关（开屏广告、信息流广告位、Banner 推广请求）
+^https?:\/\/ads\.95516\.com\/(api|ads|app)\/v\d+\/(splash|ad|ads|banner|popup|float)(\/|\?|$) url reject-dict
+^https?:\/\/ads\.95516\.com\/.*(splash|getAd|adList|popupAd)(\/|\?|$) url reject-dict
+# 2. 银联开屏广告与启动页推广接口（避开业务配置，仅匹配明确开屏路径）
+^https?:\/\/switch\.cup\.com\.cn\/.*(splash|startupAd|openScreenAd)(\/|\?|$) url reject-dict
+# 3. 云闪付网关中的纯开屏/悬浮广告物料接口（保留正常首页金刚区与优惠券接口）
+^https?:\/\/upcgw\.95516\.com\/.*\/(splashAd|floatAd|popupWindowAd)(\/|\?|$) url reject-dict
+# 4. 广告统计与埋点上报（静默拦截，不影响交易流水与账单通知）
+^https?:\/\/ads\.95516\.com\/.*\/(log|report|track|click|exposure)(\/|\?|$) url reject-200
 # > 光大银行
 # hostname = mobile.cebbank.com, yghsh.cebbank.com
 ^https?:\/\/mobile\.cebbank\.com\/cebclient\/ClientNoticeList url reject-200
@@ -216,5 +228,20 @@ https://creative.live.missav\.(com|ai|ws)/widgets/Spot/lib.js url reject
 ^https?:\/\/api\.51credit\.com\/ks\/a\/list(\?|$) url reject-dict
 
 
+# >>>>>>>>>>>>>>> ✅ Z ✅ <<<<<<<<<<<<<<
+# > 郑好办
+# hostname = zhb.zhengzhou.gov.cn, zhb-app.zhengzhou.gov.cn, gdt.qq.com, mi.gdt.qq.com
+# > 郑好办
+# 说明：仅拦截独立开屏广告、商业推广弹窗及第三方广告 SDK；完全保留政务通知轮播、电子证照及社保/公积金查询接口
+# 1. 郑好办主端开屏广告与启动页推广（避开政务公告 banner 与办事配置）
+^https?:\/\/(zhb|zhb-app)\.zhengzhou\.gov\.cn\/.*\/(splash|splashAd|launchAd|openScreenAd)(\/|\?|$) url reject-dict
+# 2. 首页商业悬浮窗与营销弹窗（保留政务便民通知与政策弹窗）
+^https?:\/\/(zhb|zhb-app)\.zhengzhou\.gov\.cn\/.*\/(floatAd|popupAd|commercialPopup)(\/|\?|$) url reject-dict
+# 3. 第三方商业广告 SDK（如优量汇/广点通等开屏及信息流广告拉取）
+^https?:\/\/(mi\.)?gdt\.qq\.com\/(gdt_mview|api\/v\d+\/splash|union\/ad)(\/|\?|$) url reject-dict
+# 4. 广告曝光与点击统计上报（静默拦截，不影响办事进度查询与消息推送）
+^https?:\/\/(zhb|zhb-app)\.zhengzhou\.gov\.cn\/.*\/ad\/(track|log|report|exposure)(\/|\?|$) url reject-200
+
+
 # hostname，将对以下域名进行MITM（MAN-IN-THE-MIDDLE：中间人攻击）
-hostname = *.googlevideo.com, amdc.m.taobao.com, acs.m.taobao.com, guide-acs.m.taobao.com, cn-acs.m.cainiao.com, acs.m.cainiao.com, goofish.com, *.goofish.com, acs.m.ele.me, poplayer.template.alibaba.com, *.jd.com, portal-portm.meituan.com, mall.meituan.com, i.waimai.meituan.com, gab.122.gov.cn, ad.12306.cn, mesu.apple.com, gdmf.apple.com, *.amap.com, mobile.cebbank.com, yghsh.cebbank.com, static.95508.com, mps.95508.com, www.cmbc.com.cn, rs.creditcard.cmbc.com.cn, midc.cdn-static.abchina.com.cn, enjoy.cdn-static.abchina.com, firefly.abchina.com.cn, lban.spdb.com.cn, wap.spdb.com.cn, webappcfg.paas.cmbchina.com, mbmodule-openapi.paas.cmbchina.com, wap.bank.ecitic.com, imcs.citicbank.com, ump.sz.creditcard.ecitic.com, m.creditcard.ecitic.com, creditcardapp.bankcomm.cn, creditcardapp.bankcomm.com, api.51credit.com, api.wfdata.club, *.pangolin-sdk-toutiao.com, *.pglstatp-toutiao.com, www.youtube.com, s.youtube.com, youtubei.googleapis.com, god.game.163.com, *.god.game.163.com, nex.163.com, g1.163.com, *.jable.tv, 91jable.top, 91jable.sbs, jable.cfd, jable1.com, jable888.com, jable888.net, jable1.net, jable1.art, jable1.nl, missav.live, missav.ws, missav.ai, missav.com, *.pornhub.com, pornhub.com
+hostname = *.googlevideo.com, amdc.m.taobao.com, acs.m.taobao.com, guide-acs.m.taobao.com, cn-acs.m.cainiao.com, acs.m.cainiao.com, goofish.com, *.goofish.com, acs.m.ele.me, poplayer.template.alibaba.com, *.jd.com, portal-portm.meituan.com, mall.meituan.com, i.waimai.meituan.com, gab.122.gov.cn, ad.12306.cn, mesu.apple.com, gdmf.apple.com, *.amap.com, mobile.cebbank.com, yghsh.cebbank.com, static.95508.com, mps.95508.com, www.cmbc.com.cn, rs.creditcard.cmbc.com.cn, midc.cdn-static.abchina.com.cn, enjoy.cdn-static.abchina.com, firefly.abchina.com.cn, lban.spdb.com.cn, wap.spdb.com.cn, webappcfg.paas.cmbchina.com, mbmodule-openapi.paas.cmbchina.com, wap.bank.ecitic.com, imcs.citicbank.com, ump.sz.creditcard.ecitic.com, m.creditcard.ecitic.com, creditcardapp.bankcomm.cn, creditcardapp.bankcomm.com, api.51credit.com, api.wfdata.club, *.pangolin-sdk-toutiao.com, *.pglstatp-toutiao.com, www.youtube.com, s.youtube.com, youtubei.googleapis.com, god.game.163.com, *.god.game.163.com, nex.163.com, g1.163.com, *.jable.tv, 91jable.top, 91jable.sbs, jable.cfd, jable1.com, jable888.com, jable888.net, jable1.net, jable1.art, jable1.nl, missav.live, missav.ws, missav.ai, missav.com, *.pornhub.com, pornhub.com, ads.95516.com, switch.cup.com.cn, upcgw.95516.com, zhb.zhengzhou.gov.cn, zhb-app.zhengzhou.gov.cn, gdt.qq.com, mi.gdt.qq.com

@@ -55,6 +55,55 @@ HOST-SUFFIX,mcs.snssdk.com,REJECT
 HOST-SUFFIX,toblog.ctobsnssdk.com,REJECT
 
 
+# >>>>>>>>>>>>>>> ✅ G ✅ <<<<<<<<<<<<<<
+# > 高德地图 分流去广告
+# 说明：绝不阻断导航、定位、搜索与实时路况接口，仅拦截高德广告投放与日志上报域名
+HOST,ad.amap.com,REJECT
+HOST,ads.amap.com,REJECT
+HOST,adx.amap.com,REJECT
+HOST,optimus-ads.amap.com,REJECT
+HOST,logs.amap.com,REJECT
+HOST,stats.amap.com,REJECT
+HOST-SUFFIX,dualstack-logs.amap.com,REJECT
+
+
+# >>>>>>>>>>>>>>> ✅ J ✅ <<<<<<<<<<<<<<
+# > 京东系
+# 说明：仅拦截独立广告域、遥测日志与 HTTPDNS，配合重写规则使用，零购物与支付误伤
+HOST,dns.jd.com,REJECT
+HOST,dsp-x.jd.com,REJECT
+HOST,xlog.jd.com,REJECT
+HOST,mercury.jd.com,REJECT
+HOST,uranus.jd.com,REJECT
+HOST,mars.jd.com,REJECT
+HOST,jpush.jd.com,REJECT
+HOST,wlmonitor.m.jd.com,REJECT
+HOST-SUFFIX,jddebug.com,REJECT
+HOST-SUFFIX,jzt.jd.com,REJECT
+
+
+# >>>>>>>>>>>>>>> ✅ T ✅ <<<<<<<<<<<<<<
+# > 淘宝系 / 阿里系
+# 说明：保留 mtop 业务网关与 alicdn 静态资源，仅阻断阿里妈妈广告联盟、埋点统计与 HTTPDNS
+HOST,httpdns.alicdn.com,REJECT
+HOST,adash.man.aliyuncs.com,REJECT
+HOST,adashbc.ut.taobao.com,REJECT
+HOST,adashx.ut.taobao.com,REJECT
+HOST,adashxgc.ut.taobao.com,REJECT
+HOST,h-adashx.ut.taobao.com,REJECT
+HOST,amdc.m.taobao.com,REJECT
+HOST,audid-api.taobao.com,REJECT
+HOST,re.taobao.com,REJECT
+HOST,re.m.taobao.com,REJECT
+HOST,tns.simba.taobao.com,REJECT
+HOST,click.simba.taobao.com,REJECT
+HOST,srd.simba.taobao.com,REJECT
+HOST-SUFFIX,alimama.com,REJECT
+HOST-SUFFIX,tanx.com,REJECT
+HOST-SUFFIX,mmstat.com,REJECT
+HOST-SUFFIX,atpanel.com,REJECT
+
+
 # >>>>>>>>>>>>>>> ✅ Y ✅ <<<<<<<<<<<<<<
 # > 国内主流银行及信用卡
 # 覆盖：工行、农行、中行、建行、交行/买单吧、招行/掌上生活、光大/阳光惠生活、民生、中信/动卡空间、平安口袋银行、浦发/浦大喜奔、广发/发现精彩、兴业/兴业生活、江西银行、中原银行

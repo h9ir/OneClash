@@ -201,6 +201,18 @@ https://creative.live.missav\.(com|ai|ws)/widgets/Spot/lib.js url reject
 ^https?:\/\/(www|s)\.youtube\.com\/api\/stats\/ads url reject-200
 ^https?:\/\/(www|s)\.youtube\.com\/(pagead|ptracking) url reject-200
 ^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext url reject-200
+# > 萤石云视频
+# hostname = api.ys7.com, ad.ys7.com, ads.ys7.com, gdt.qq.com, mi.gdt.qq.com
+# 1. 萤石云独立广告域名与开屏推广接口（避开设备列表、云存储与告警配置）
+^https?:\/\/(ad|ads)\.ys7\.com\/ url reject-dict
+^https?:\/\/api\.ys7\.com\/.*\/(splash|splashAd|launchAd|openScreenAd|adInfo)(\/|\?|$) url reject-dict
+# 2. 首页商业悬浮窗与营销推广弹窗（保留设备固件升级与安全告警提示）
+^https?:\/\/api\.ys7\.com\/.*\/(floatAd|popupAd|commercialAd|marketPopup)(\/|\?|$) url reject-dict
+# 3. 第三方商业广告 SDK（广点通/优量汇开屏与信息流物料；穿山甲规则若已全局配置可自动协同生效）
+^https?:\/\/(mi\.)?gdt\.qq\.com\/(gdt_mview|api\/v\d+\/splash|union\/ad)(\/|\?|$) url reject-dict
+# 4. 广告曝光与点击统计上报（静默拦截，不影响设备在线心跳与消息推送）
+^https?:\/\/(ad|ads|api)\.ys7\.com\/.*\/ad\/(track|log|report|exposure|click)(\/|\?|$) url reject-200
+
 
 
 # >>>>>>>>>>>>>>> ✅ W ✅ <<<<<<<<<<<<<<
@@ -244,4 +256,4 @@ https://creative.live.missav\.(com|ai|ws)/widgets/Spot/lib.js url reject
 
 
 # hostname，将对以下域名进行MITM（MAN-IN-THE-MIDDLE：中间人攻击）
-hostname = *.googlevideo.com, amdc.m.taobao.com, acs.m.taobao.com, guide-acs.m.taobao.com, cn-acs.m.cainiao.com, acs.m.cainiao.com, goofish.com, *.goofish.com, acs.m.ele.me, poplayer.template.alibaba.com, *.jd.com, portal-portm.meituan.com, mall.meituan.com, i.waimai.meituan.com, gab.122.gov.cn, ad.12306.cn, mesu.apple.com, gdmf.apple.com, *.amap.com, mobile.cebbank.com, yghsh.cebbank.com, static.95508.com, mps.95508.com, www.cmbc.com.cn, rs.creditcard.cmbc.com.cn, midc.cdn-static.abchina.com.cn, enjoy.cdn-static.abchina.com, firefly.abchina.com.cn, lban.spdb.com.cn, wap.spdb.com.cn, webappcfg.paas.cmbchina.com, mbmodule-openapi.paas.cmbchina.com, wap.bank.ecitic.com, imcs.citicbank.com, ump.sz.creditcard.ecitic.com, m.creditcard.ecitic.com, creditcardapp.bankcomm.cn, creditcardapp.bankcomm.com, api.51credit.com, api.wfdata.club, *.pangolin-sdk-toutiao.com, *.pglstatp-toutiao.com, www.youtube.com, s.youtube.com, youtubei.googleapis.com, god.game.163.com, *.god.game.163.com, nex.163.com, g1.163.com, *.jable.tv, 91jable.top, 91jable.sbs, jable.cfd, jable1.com, jable888.com, jable888.net, jable1.net, jable1.art, jable1.nl, missav.live, missav.ws, missav.ai, missav.com, *.pornhub.com, pornhub.com, ads.95516.com, switch.cup.com.cn, upcgw.95516.com, zhb.zhengzhou.gov.cn, zhb-app.zhengzhou.gov.cn, gdt.qq.com, mi.gdt.qq.com
+hostname = *.googlevideo.com, amdc.m.taobao.com, acs.m.taobao.com, guide-acs.m.taobao.com, cn-acs.m.cainiao.com, acs.m.cainiao.com, goofish.com, *.goofish.com, acs.m.ele.me, poplayer.template.alibaba.com, *.jd.com, portal-portm.meituan.com, mall.meituan.com, i.waimai.meituan.com, gab.122.gov.cn, ad.12306.cn, mesu.apple.com, gdmf.apple.com, *.amap.com, mobile.cebbank.com, yghsh.cebbank.com, static.95508.com, mps.95508.com, www.cmbc.com.cn, rs.creditcard.cmbc.com.cn, midc.cdn-static.abchina.com.cn, enjoy.cdn-static.abchina.com, firefly.abchina.com.cn, lban.spdb.com.cn, wap.spdb.com.cn, webappcfg.paas.cmbchina.com, mbmodule-openapi.paas.cmbchina.com, wap.bank.ecitic.com, imcs.citicbank.com, ump.sz.creditcard.ecitic.com, m.creditcard.ecitic.com, creditcardapp.bankcomm.cn, creditcardapp.bankcomm.com, api.51credit.com, api.wfdata.club, *.pangolin-sdk-toutiao.com, *.pglstatp-toutiao.com, www.youtube.com, s.youtube.com, youtubei.googleapis.com, god.game.163.com, *.god.game.163.com, nex.163.com, g1.163.com, *.jable.tv, 91jable.top, 91jable.sbs, jable.cfd, jable1.com, jable888.com, jable888.net, jable1.net, jable1.art, jable1.nl, missav.live, missav.ws, missav.ai, missav.com, *.pornhub.com, pornhub.com, ads.95516.com, switch.cup.com.cn, upcgw.95516.com, zhb.zhengzhou.gov.cn, zhb-app.zhengzhou.gov.cn, gdt.qq.com, mi.gdt.qq.com, api.ys7.com, ad.ys7.com, ads.ys7.com

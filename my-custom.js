@@ -1,6 +1,4 @@
-// my-rules.js
-function applyCustomConfig(config) {
-  // 1. 追加你的去广告规则集（mrs 二进制格式）
+function applyMyCustom(config) {
   config['rule-providers'] = config['rule-providers'] || {};
   Object.assign(config['rule-providers'], {
     'Ad_666OS': {
@@ -21,7 +19,6 @@ function applyCustomConfig(config) {
     }
   });
 
-  // 2. 把去广告规则插到最前面（优先级最高）
   const myRules = [
     'RULE-SET,Ad_666OS,REJECT',
     'RULE-SET,Ad_217heidai,REJECT',

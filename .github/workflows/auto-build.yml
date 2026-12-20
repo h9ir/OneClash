@@ -20,27 +20,47 @@ jobs:
 
       - name: Fetch upstream and merge
         run: |
+          set -euo pipefail
+
           P1="raw.github"
           P2="usercontent.com"
           P3="AIsouler/MyClash/main/Script/mihomoScript.js"
           curl -fSL "https://${P1}${P2}/${P3}" -o upstream.js
-          sed -i 's/function main(/function upstreamMain(/g' upstream.js
-          cat upstream.js > FlPro.js
-          echo -e "\n\n" >> FlPro.js
-          cat my-custom.js >> FlPro.js
-          cat << 'EOF' >> FlPro.js
+          test -s upstream.js
 
-          function main(config) {
-            config = upstreamMain(config);
-            config = applyMyCustom(config);
-            return config;
-          }
-          EOF
-          rm upstream.js
+          # 兼容常见函数定义写法（function main( / async function main(）
+          sed -E -i 's/(async[[:space:]]+)?function[[:space:]]+main[[:space:]]*\(/\1function upstreamMain(/g' upstream.js
+
+          {
+            cat upstream.js
+            printf '\n\n'
+            cat my-custom.js
+            cat << 'EOF'
+
+function main(config, profileName) {
+  if (typeof upstreamMain === 'function') {
+    config = upstreamMain(config, profileName);
+  }
+  if (typeof applyMyCustom === 'function') {
+    config = applyMyCustom(config);
+  } else if (typeof applyCustomConfig === 'function') {
+    config = applyCustomConfig(config);
+  }
+  return config;
+}
+EOF
+          } > FlPro.js.tmp
+
+          node --check FlPro.js.tmp
+          mv FlPro.js.tmp FlPro.js
+          rm -f upstream.js
 
       - name: Commit and push FlPro.js
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           git add FlPro.js
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto update override script" && git push)
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto update override script"
+            git push
+          fi

@@ -1,12 +1,13 @@
-name: Auto Sync FlPro
+name: Auto Build FlPro
 
 on:
   schedule:
-    - cron: '0 0 * * *'
+    - cron: "0 */6 * * *" # 每 6 小时自动拉取上游并重新合并
   push:
     paths:
-      - 'my-custom.js'
-  workflow_dispatch:
+      - "my-custom.js"
+      - ".github/workflows/auto-build.yml"
+  workflow_dispatch: # 支持在网页端手动触发
 
 permissions:
   contents: write
@@ -15,52 +16,20 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v5
+      - uses: actions/checkout@v4
 
-      - name: Fetch upstream and merge
+      - name: Fetch upstream and merge my-custom.js
         run: |
-          set -euo pipefail
-
-          P1="raw.github"
-          P2="usercontent.com"
-          P3="AIsouler/MyClash/main/Script/mihomoScript.js"
-          curl -fSL "https://${P1}${P2}/${P3}" -o upstream.js
-          test -s upstream.js
-
-          # 兼容常见函数定义写法（function main( / async function main(）
-          sed -E -i 's/(async[[:space:]]+)?function[[:space:]]+main[[:space:]]*\(/\1function upstreamMain(/g' upstream.js
-
-          {
-            cat upstream.js
-            printf '\n\n'
-            cat my-custom.js
-            cat << 'EOF'
-
-function main(config, profileName) {
-  if (typeof upstreamMain === 'function') {
-    config = upstreamMain(config, profileName);
-  }
-  if (typeof applyMyCustom === 'function') {
-    config = applyMyCustom(config);
-  } else if (typeof applyCustomConfig === 'function') {
-    config = applyCustomConfig(config);
-  }
-  return config;
-}
-EOF
-          } > FlPro.js.tmp
-
-          node --check FlPro.js.tmp
-          mv FlPro.js.tmp FlPro.js
+          curl -fsSL "https://raw.githubusercontent.com/AIsouler/MyClash/main/Script/mihomoScript.js" -o upstream.js
+          cat upstream.js > FlPro.js
+          printf "\n\n" >> FlPro.js
+          cat my-custom.js >> FlPro.js
           rm -f upstream.js
 
       - name: Commit and push FlPro.js
         run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add FlPro.js
-          if ! git diff --cached --quiet; then
-            git commit -m "Auto update override script"
-            git push
-          fi
+          git diff --cached --quiet || git commit -m "Auto update FlPro.js"
+          git push

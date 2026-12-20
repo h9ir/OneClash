@@ -46,6 +46,39 @@
 ^https?:\/\/((guide-)?acs\.m\.taobao\.com|acs\.m\.ele\.me)\/gw\/mtop\.(alsc\.eleme\.miniapp\.splash\.|ele\.ad\.) url reject-dict
 
 
+# >>>>>>>>>>>>>>> ✅ B ✅ <<<<<<<<<<<<<<
+# > 百度系保守去广告
+# hostname = cpro.baidustatic.com, cpro.baidu.com, pos.baidu.com, cbjs.baidu.com, dup.baidustatic.com, eclick.baidu.com, mobads.baidu.com, mobads-logs.baidu.com, mobads-pre-config.cdn.bcebos.com, als.baidu.com, hm.baidu.com, nsclick.baidu.com, mtj.baidu.com, bgg.baidu.com, wn.pos.baidu.com, afd.baidu.com, sp0.baidu.com, c.tieba.baidu.com, tieba.baidu.com, pan.baidu.com, newclient.map.baidu.com, feed.baidu.com, mbd.baidu.com
+# 1. 百度联盟 / 推广脚本与广告位请求
+^https?:\/\/cpro\.baidustatic\.com\/ url reject-img
+^https?:\/\/cpro\.baidu\.com\/ url reject-200
+^https?:\/\/pos\.baidu\.com\/ url reject-200
+^https?:\/\/cbjs\.baidu\.com\/ url reject-200
+^https?:\/\/dup\.baidustatic\.com\/ url reject-200
+^https?:\/\/eclick\.baidu\.com\/ url reject-200
+^https?:\/\/mobads\.baidu\.com\/ url reject-dict
+^https?:\/\/mobads-logs\.baidu\.com\/ url reject-200
+^https?:\/\/mobads-pre-config\.cdn\.bcebos\.com\/ url reject-200
+^https?:\/\/als\.baidu\.com\/ url reject-200
+# 2. 百度系 App 常见开屏与推广上报
+^https?:\/\/hm\.baidu\.com\/hm\.js url reject-200
+^https?:\/\/hm\.baidu\.com\/hm\.gif url reject-img
+^https?:\/\/nsclick\.baidu\.com\/ url reject-200
+^https?:\/\/mtj\.baidu\.com\/ url reject-200
+^https?:\/\/bgg\.baidu\.com\/ url reject-200
+^https?:\/\/wn\.pos\.baidu\.com\/ url reject-200
+^https?:\/\/afd\.baidu\.com\/ url reject-dict
+^https?:\/\/sp0\.baidu\.com\/.*\/adx url reject-200
+# 3. 百度贴吧 / 百度网盘 / 百度地图 常见广告接口
+^https?:\/\/c\.tieba\.baidu\.com\/c\/f\/ad\/ url reject-dict
+^https?:\/\/tieba\.baidu\.com\/.*\/ad\/ url reject-dict
+^https?:\/\/pan\.baidu\.com\/.*\/ad\/ url reject-dict
+^https?:\/\/newclient\.map\.baidu\.com\/.*\/ad\/ url reject-dict
+# 4. 百度 App 搜索页/信息流推广接口（保守仅拦明确广告路径）
+^https?:\/\/feed\.baidu\.com\/.*\/ad\/ url reject-dict
+^https?:\/\/mbd\.baidu\.com\/.*\/ad\/ url reject-dict
+
+
 # >>>>>>>>>>>>>>> ✅ G ✅ <<<<<<<<<<<<<<
 # > 高德地图
 # hostname = *.amap.com
@@ -263,4 +296,4 @@ https://creative.live.missav\.(com|ai|ws)/widgets/Spot/lib.js url reject
 
 
 # hostname，将对以下域名进行MITM（MAN-IN-THE-MIDDLE：中间人攻击）
-hostname = *.googlevideo.com, -redirector*.googlevideo.com, amdc.m.taobao.com, acs.m.taobao.com, guide-acs.m.taobao.com, cn-acs.m.cainiao.com, acs.m.cainiao.com, goofish.com, *.goofish.com, acs.goofish.com, acs.m.ele.me, poplayer.template.alibaba.com, *.jd.com, api.m.jd.com, ms.jr.jd.com, daojia.jd.com, jpush.jd.com, portal-portm.meituan.com, mall.meituan.com, i.waimai.meituan.com, p0.meituan.net, p1.meituan.net, gab.122.gov.cn, ad.12306.cn, mesu.apple.com, gdmf.apple.com, *.amap.com, mobile.cebbank.com, yghsh.cebbank.com, static.95508.com, mps.95508.com, www.cmbc.com.cn, rs.creditcard.cmbc.com.cn, midc.cdn-static.abchina.com.cn, enjoy.cdn-static.abchina.com, firefly.abchina.com.cn, lban.spdb.com.cn, wap.spdb.com.cn, webappcfg.paas.cmbchina.com, mbmodule-openapi.paas.cmbchina.com, mbasecc.bas.cmbchina.com, mbasecc.bcs.cmbchina.com, intellicc.bas.cmbchina.com, intellicc.bcs.cmbchina.com, wap.bank.ecitic.com, imcs.citicbank.com, ump.sz.creditcard.ecitic.com, m.creditcard.ecitic.com, creditcardapp.bankcomm.cn, creditcardapp.bankcomm.com, creditcard.bankcomm.cn, creditcard.bankcomm.com, api.51credit.com, api.wfdata.club, *.pangolin-sdk-toutiao.com, *.pangolin-sdk-toutiao-b.com, *.pangolin-sdk-toutiao1.com, *.pglstatp-toutiao.com, sf*-fe-tos.pglstatp-toutiao.com, www.youtube.com, s.youtube.com, youtubei.googleapis.com, god.game.163.com, *.god.game.163.com, nex.163.com, g1.163.com, *.jable.tv, en.jable.tv, jable.tv, 91jable.top, 91jable.sbs, jable.cfd, jable1.com, jable888.com, jable888.net, jable1.net, jable1.art, jable1.nl, missav.live, missav.ws, missav.ai, missav.com, *.pornhub.com, pornhub.com, ads.95516.com, switch.cup.com.cn, upcgw.95516.com, zhb.zhengzhou.gov.cn, zhb-app.zhengzhou.gov.cn, gdt.qq.com, mi.gdt.qq.com, api.ys7.com, ad.ys7.com, ads.ys7.com, prod-yabuli.qianwen.com, oauth2-open.qianwen.com, yabuli-sh-prod.oss-cn-shanghai.aliyuncs.com
+hostname = *.googlevideo.com, -redirector*.googlevideo.com, amdc.m.taobao.com, acs.m.taobao.com, guide-acs.m.taobao.com, cn-acs.m.cainiao.com, acs.m.cainiao.com, goofish.com, *.goofish.com, acs.goofish.com, acs.m.ele.me, poplayer.template.alibaba.com, *.jd.com, api.m.jd.com, ms.jr.jd.com, daojia.jd.com, jpush.jd.com, portal-portm.meituan.com, mall.meituan.com, i.waimai.meituan.com, p0.meituan.net, p1.meituan.net, gab.122.gov.cn, ad.12306.cn, mesu.apple.com, gdmf.apple.com, *.amap.com, mobile.cebbank.com, yghsh.cebbank.com, static.95508.com, mps.95508.com, www.cmbc.com.cn, rs.creditcard.cmbc.com.cn, midc.cdn-static.abchina.com.cn, enjoy.cdn-static.abchina.com, firefly.abchina.com.cn, lban.spdb.com.cn, wap.spdb.com.cn, webappcfg.paas.cmbchina.com, mbmodule-openapi.paas.cmbchina.com, mbasecc.bas.cmbchina.com, mbasecc.bcs.cmbchina.com, intellicc.bas.cmbchina.com, intellicc.bcs.cmbchina.com, wap.bank.ecitic.com, imcs.citicbank.com, ump.sz.creditcard.ecitic.com, m.creditcard.ecitic.com, creditcardapp.bankcomm.cn, creditcardapp.bankcomm.com, creditcard.bankcomm.cn, creditcard.bankcomm.com, api.51credit.com, api.wfdata.club, *.pangolin-sdk-toutiao.com, *.pangolin-sdk-toutiao-b.com, *.pangolin-sdk-toutiao1.com, *.pglstatp-toutiao.com, sf*-fe-tos.pglstatp-toutiao.com, www.youtube.com, s.youtube.com, youtubei.googleapis.com, god.game.163.com, *.god.game.163.com, nex.163.com, g1.163.com, *.jable.tv, en.jable.tv, jable.tv, 91jable.top, 91jable.sbs, jable.cfd, jable1.com, jable888.com, jable888.net, jable1.net, jable1.art, jable1.nl, missav.live, missav.ws, missav.ai, missav.com, *.pornhub.com, pornhub.com, ads.95516.com, switch.cup.com.cn, upcgw.95516.com, zhb.zhengzhou.gov.cn, zhb-app.zhengzhou.gov.cn, gdt.qq.com, mi.gdt.qq.com, api.ys7.com, ad.ys7.com, ads.ys7.com, prod-yabuli.qianwen.com, oauth2-open.qianwen.com, yabuli-sh-prod.oss-cn-shanghai.aliyuncs.com, cpro.baidustatic.com, cpro.baidu.com, pos.baidu.com, cbjs.baidu.com, dup.baidustatic.com, eclick.baidu.com, mobads.baidu.com, mobads-logs.baidu.com, mobads-pre-config.cdn.bcebos.com, als.baidu.com, hm.baidu.com, nsclick.baidu.com, mtj.baidu.com, bgg.baidu.com, wn.pos.baidu.com, afd.baidu.com, sp0.baidu.com, c.tieba.baidu.com, tieba.baidu.com, pan.baidu.com, newclient.map.baidu.com, feed.baidu.com, mbd.baidu.com

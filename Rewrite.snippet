@@ -163,15 +163,14 @@ https://creative.live.missav\.(com|ai|ws)/widgets/Spot/lib.js url reject
 
 # >>>>>>>>>>>>>>> ✅ Y ✅ <<<<<<<<<<<<<<
 # > 云闪付
-# hostname = ads.95516.com, switch.cup.com.cn, upcgw.95516.com
-# 说明：仅拦截独立广告网关与开屏/悬浮广告接口，完全避开付款码、乘车码、转账及优惠券核心业务
+# hostname = ads.95516.com
 # 1. 云闪付独立广告投放网关（开屏广告、信息流广告位、Banner 推广请求）
 ^https?:\/\/ads\.95516\.com\/(api|ads|app)\/v\d+\/(splash|ad|ads|banner|popup|float)(\/|\?|$) url reject-dict
 ^https?:\/\/ads\.95516\.com\/.*(splash|getAd|adList|popupAd)(\/|\?|$) url reject-dict
-# 2. 银联开屏广告与启动页推广接口（避开业务配置，仅匹配明确开屏路径）
-^https?:\/\/switch\.cup\.com\.cn\/.*(splash|startupAd|openScreenAd)(\/|\?|$) url reject-dict
-# 3. 云闪付网关中的纯开屏/悬浮广告物料接口（保留正常首页金刚区与优惠券接口）
-^https?:\/\/upcgw\.95516\.com\/.*\/(splashAd|floatAd|popupWindowAd)(\/|\?|$) url reject-dict
+# 2. 银联开屏广告与启动页推广接口
+# ^https?:\/\/switch\.cup\.com\.cn\/.*(splash|startupAd|openScreenAd)(\/|\?|$) url reject-dict
+# 3. 云闪付网关中的纯开屏/悬浮广告物料接口
+# ^https?:\/\/upcgw\.95516\.com\/.*\/(splashAd|floatAd|popupWindowAd)(\/|\?|$) url reject-dict
 # 4. 广告统计与埋点上报（静默拦截，不影响交易流水与账单通知）
 ^https?:\/\/ads\.95516\.com\/.*\/(log|report|track|click|exposure)(\/|\?|$) url reject-200
 # > 光大银行

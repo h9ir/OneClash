@@ -173,6 +173,31 @@ https://creative.live.missav\.(com|ai|ws)/widgets/Spot/lib.js url reject
 ^(https?:\/\/.+\.(?:tiktokv|byteoversea|tik-tokapi)\.com\/.+[?&])mcc_mnc=460\d{2}(&.*|$) url 307 $1mcc_mnc=44010$2
 
 
+# >>>>>>>>>>>>>>> ✅ W ✅ <<<<<<<<<<<<<<
+# > 威锋
+# hostname = api.wfdata.club
+# 信息中心广告及推广列表拦截
+^https?:\/\/api\.wfdata\.club\/v\d+\/yesfeng\/(infoCenterAd|yesList)(\?|$) url reject-dict
+# > 网易大神
+# hostname = god.game.163.com, *.god.game.163.com, nex.163.com, g1.163.com
+# ====== 1. 开屏广告/启动页（使用 reject-dict 避免客户端超时卡顿） ======
+^https?:\/\/god\.game\.163\.com\/(api|god)\/v\d+\/(splash|startup|launch|boot)(\/|$|\?) url reject-dict
+^https?:\/\/(nex|g1)\.163\.com\/.*(splash|startup|ad_sdk|open_screen)(\/|$|\?) url reject-dict
+# ====== 2. 推荐流/Feed流商业广告（精准匹配 ad/ads 独立路径，防止误伤 add/upload） ======
+^https?:\/\/god\.game\.163\.com\/api\/v\d+\/(recommend|feed|discover)\/(ads?|commercial)(\/|$|\?) url reject-dict
+# ====== 3. 首页强干扰弹窗/悬浮广告（保留 normal banner 和 activity 活动中心） ======
+^https?:\/\/god\.game\.163\.com\/(api|god)\/v\d+\/operation\/(popup|float_ad|screen_ad)(\/|$|\?) url reject-dict
+^https?:\/\/god\.game\.163\.com\/(api|god)\/v\d+\/(home|index)\/popup(\/|$|\?) url reject-dict
+# ====== 4. 精准广告追踪与推广组件（限定独立路径段，避免匹配包含 ad 字母的正常单词） ======
+^https?:\/\/god\.game\.163\.com\/api\/v\d+\/.*\/(ads?|advert|ad_info|ad_config)(\/|$|\?) url reject-dict
+# > 我爱卡社区管家
+# hostname = api.51credit.com
+# 1. 启动/首页强干扰弹窗
+^https?:\/\/api\.51credit\.com\/app\/popup\/appPopup(\?|$) url reject-dict
+# 2. 推广/信息流广告列表（兼容带参及无参请求）
+^https?:\/\/api\.51credit\.com\/ks\/a\/list(\?|$) url reject-dict
+
+
 # >>>>>>>>>>>>>>> ✅ Y ✅ <<<<<<<<<<<<<<
 # > 云闪付
 # hostname = ads.95516.com
@@ -271,32 +296,6 @@ https://creative.live.missav\.(com|ai|ws)/widgets/Spot/lib.js url reject
 ^https?:\/\/(mi\.)?gdt\.qq\.com\/(gdt_mview|api\/v\d+\/splash|union\/ad)(\/|\?|$) url reject-dict
 # 4. 广告曝光与点击统计上报（静默拦截，不影响设备在线心跳与消息推送）
 ^https?:\/\/(ad|ads|api)\.ys7\.com\/.*\/ad\/(track|log|report|exposure|click)(\/|\?|$) url reject-200
-
-
-
-# >>>>>>>>>>>>>>> ✅ W ✅ <<<<<<<<<<<<<<
-# > 威锋
-# hostname = api.wfdata.club
-# 信息中心广告及推广列表拦截
-^https?:\/\/api\.wfdata\.club\/v\d+\/yesfeng\/(infoCenterAd|yesList)(\?|$) url reject-dict
-# > 网易大神
-# hostname = god.game.163.com, *.god.game.163.com, nex.163.com, g1.163.com
-# ====== 1. 开屏广告/启动页（使用 reject-dict 避免客户端超时卡顿） ======
-^https?:\/\/god\.game\.163\.com\/(api|god)\/v\d+\/(splash|startup|launch|boot)(\/|$|\?) url reject-dict
-^https?:\/\/(nex|g1)\.163\.com\/.*(splash|startup|ad_sdk|open_screen)(\/|$|\?) url reject-dict
-# ====== 2. 推荐流/Feed流商业广告（精准匹配 ad/ads 独立路径，防止误伤 add/upload） ======
-^https?:\/\/god\.game\.163\.com\/api\/v\d+\/(recommend|feed|discover)\/(ads?|commercial)(\/|$|\?) url reject-dict
-# ====== 3. 首页强干扰弹窗/悬浮广告（保留 normal banner 和 activity 活动中心） ======
-^https?:\/\/god\.game\.163\.com\/(api|god)\/v\d+\/operation\/(popup|float_ad|screen_ad)(\/|$|\?) url reject-dict
-^https?:\/\/god\.game\.163\.com\/(api|god)\/v\d+\/(home|index)\/popup(\/|$|\?) url reject-dict
-# ====== 4. 精准广告追踪与推广组件（限定独立路径段，避免匹配包含 ad 字母的正常单词） ======
-^https?:\/\/god\.game\.163\.com\/api\/v\d+\/.*\/(ads?|advert|ad_info|ad_config)(\/|$|\?) url reject-dict
-# > 我爱卡社区管家
-# hostname = api.51credit.com
-# 1. 启动/首页强干扰弹窗
-^https?:\/\/api\.51credit\.com\/app\/popup\/appPopup(\?|$) url reject-dict
-# 2. 推广/信息流广告列表（兼容带参及无参请求）
-^https?:\/\/api\.51credit\.com\/ks\/a\/list(\?|$) url reject-dict
 
 
 # >>>>>>>>>>>>>>> ✅ Z ✅ <<<<<<<<<<<<<<

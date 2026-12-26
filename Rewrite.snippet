@@ -88,18 +88,33 @@
 
 # >>>>>>>>>>>>>>> ✅ G ✅ <<<<<<<<<<<<<<
 # > 高德地图
-# hostname = *.amap.com
-# 1. 开屏广告（阿里妈妈开屏接口，零误伤）
-^https?:\/\/.*\.amap\.com\/ws\/valueadded\/alimama\/splash_screen(\/|\?|$) url reject-dict
-# 2. 搜索框热词榜与无用场景推荐弹窗（保留正常地点搜索联想）
-^https?:\/\/.*\.amap\.com\/ws\/shield\/search\/new_hotword(\/|\?|$) url reject-dict
-^https?:\/\/.*\.amap\.com\/ws\/shield\/scene\/recommend(\/|\?|$) url reject-dict
-# 3. 首页营销弹窗与活动资源（若需抢打车券可注释此条）
-^https?:\/\/.*\.amap\.com\/ws\/promotion-web\/resource(\/|\?|$) url reject-dict
-# 4. 独立广告 SDK 与行为日志上报（使用 reject-dict 避免解析报错）
+# hostname = m5.amap.com, m5-zb.amap.com, center.amap.com, amap-aos-info-nogw.amap.com, ai.amap.com, optimus-ads.amap.com, logs.amap.com
+# host-suffix, optimus-ads.amap.com, direct
+# > 高德地图（整合互补版：开屏 + 信息流 + 广告SDK，兼容常用工具编辑）
+# 1. 开屏广告（同时覆盖 aos 与 valueadded 两个入口）
+^https?:\/\/.*\.amap\.com\/ws\/aos\/alimama\/splash_screen url reject-200
+^https?:\/\/.*\.amap\.com\/ws\/valueadded\/alimama\/splash_screen url script-response-body https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js
+# 2. 首页与推荐流广告（脚本精准剔除，保住常用工具编辑）
+^https?:\/\/.*\.amap\.com\/v\d\/ai_rec\/ url reject-dict
+^https?:\/\/.*\.amap\.com\/ws\/faas\/amap-navigation\/main-page url script-response-body https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js
+^https?:\/\/.*\.amap\.com\/ws\/shield\/frogserver\/aocs\/updatable url script-response-body https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js
+^https?:\/\/.*\.amap\.com\/ws\/promotion-web\/resource url script-response-body https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js
+^https?:\/\/.*\.amap\.com\/ws\/msgbox\/pull url script-response-body https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js
+^https?:\/\/.*\.amap\.com\/uploadimg\/\w+\.gif url reject-img
+# 3. 搜索、附近、路线规划与「我的」页面
+^https?:\/\/.*\.amap\.com\/ws\/shield\/search\/new_hotword url script-response-body https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js
+^https?:\/\/.*\.amap\.com\/ws\/shield\/search\/nearbyrec_smart url script-response-body https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js
+^https?:\/\/.*\.amap\.com\/ws\/faas\/amap-navigation\/card-service-route-plan\? url reject-dict
+^https?:\/\/.*\.amap\.com\/ws\/shield\/dsp\/profile\/index\/nodefaas url script-response-body https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js
+^https?:\/\/.*\.amap\.com\/ws\/message\/notice\/list url script-response-body https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js
+^https?:\/\/.*\.amap\.com\/ws\/boss\/order_web\/\w{8}_information url reject-200
+# 4. 通用广告归因、独立广告 SDK 与行为日志上报（补回防追踪）
+^https?:\/\/.*\.amap\.com\/ws\/asa\/ads_attribution url reject
 ^https?:\/\/optimus-ads\.amap\.com\/ url reject-dict
-^https?:\/\/page\.amap\.com\/.*\/ad\/ url reject-200
 ^https?:\/\/logs\.amap\.com\/ws\/log\/upload(\/|\?|$) url reject-dict
+# 5. 以下两条默认注释（易误杀首页组件或天气，按需取消注释）
+# ^https?:\/\/.*\.amap\.com\/ws\/shield\/scene\/recommend url reject-dict
+# ^https?:\/\/.*\.amap\.com\/ws\/valueadded\/weather url reject-dict
 
 
 # >>>>>>>>>>>>>>> ✅ H ✅ <<<<<<<<<<<<<<
@@ -349,4 +364,4 @@ https://creative.live.missav\.(com|ai|ws)/widgets/Spot/lib.js url reject
 
 
 # hostname，将对以下域名进行MITM（MAN-IN-THE-MIDDLE：中间人攻击）
-hostname = *.googlevideo.com, -redirector*.googlevideo.com, amdc.m.taobao.com, acs.m.taobao.com, guide-acs.m.taobao.com, cn-acs.m.cainiao.com, acs.m.cainiao.com, goofish.com, *.goofish.com, acs.goofish.com, acs.m.ele.me, poplayer.template.alibaba.com, trade-acs.m.taobao.com, h5api.m.taobao.com, *.jd.com, api.m.jd.com, ms.jr.jd.com, daojia.jd.com, jpush.jd.com, portal-portm.meituan.com, mall.meituan.com, i.waimai.meituan.com, p0.meituan.net, p1.meituan.net, ad.12306.cn, mesu.apple.com, gdmf.apple.com, *.amap.com, mobile.cebbank.com, yghsh.cebbank.com, static.95508.com, mps.95508.com, www.cmbc.com.cn, rs.creditcard.cmbc.com.cn, midc.cdn-static.abchina.com.cn, enjoy.cdn-static.abchina.com, firefly.abchina.com.cn, lban.spdb.com.cn, wap.spdb.com.cn, webappcfg.paas.cmbchina.com, mbmodule-openapi.paas.cmbchina.com, mbasecc.bas.cmbchina.com, mbasecc.bcs.cmbchina.com, intellicc.bas.cmbchina.com, intellicc.bcs.cmbchina.com, wap.bank.ecitic.com, imcs.citicbank.com, ump.sz.creditcard.ecitic.com, m.creditcard.ecitic.com, creditcardapp.bankcomm.cn, creditcardapp.bankcomm.com, creditcard.bankcomm.cn, creditcard.bankcomm.com, api.51credit.com, api.wfdata.club, *.pangolin-sdk-toutiao.com, *.pangolin-sdk-toutiao-b.com, *.pangolin-sdk-toutiao1.com, *.pglstatp-toutiao.com, sf*-fe-tos.pglstatp-toutiao.com, www.youtube.com, s.youtube.com, youtubei.googleapis.com, god.game.163.com, *.god.game.163.com, nex.163.com, g1.163.com, *.jable.tv, en.jable.tv, jable.tv, 91jable.top, 91jable.sbs, jable.cfd, jable1.com, jable888.com, jable888.net, jable1.net, jable1.art, jable1.nl, missav.live, missav.ws, missav.ai, missav.com, *.pornhub.com, pornhub.com, ads.95516.com, zhb.zhengzhou.gov.cn, zhb-app.zhengzhou.gov.cn, gdt.qq.com, mi.gdt.qq.com, api.ys7.com, ad.ys7.com, ads.ys7.com, prod-yabuli.qianwen.com, oauth2-open.qianwen.com, yabuli-sh-prod.oss-cn-shanghai.aliyuncs.com, cpro.baidustatic.com, cpro.baidu.com, pos.baidu.com, cbjs.baidu.com, dup.baidustatic.com, eclick.baidu.com, mobads.baidu.com, mobads-logs.baidu.com, mobads-pre-config.cdn.bcebos.com, als.baidu.com, hm.baidu.com, nsclick.baidu.com, mtj.baidu.com, bgg.baidu.com, wn.pos.baidu.com, afd.baidu.com, sp0.baidu.com, c.tieba.baidu.com, tieba.baidu.com, pan.baidu.com, newclient.map.baidu.com, feed.baidu.com, mbd.baidu.com, *.tiktokv.com, *.byteoversea.com, *.tik-tokapi.com, api.pinduoduo.com, meta.pinduoduo.com, mobile.yangkeduo.com, t.pinduoduo.com, apm.pinduoduo.com, log.pinduoduo.com, images.pddpic.com, img.pddpic.com, funimg.pddpic.com, commimg.pddpic.com, ads.service.kugou.com, adserviceretry.kugou.com, adserviceretry.kglink.cn
+hostname = *.googlevideo.com, -redirector*.googlevideo.com, amdc.m.taobao.com, acs.m.taobao.com, guide-acs.m.taobao.com, cn-acs.m.cainiao.com, acs.m.cainiao.com, goofish.com, *.goofish.com, acs.goofish.com, acs.m.ele.me, poplayer.template.alibaba.com, trade-acs.m.taobao.com, h5api.m.taobao.com, *.jd.com, api.m.jd.com, ms.jr.jd.com, daojia.jd.com, jpush.jd.com, portal-portm.meituan.com, mall.meituan.com, i.waimai.meituan.com, p0.meituan.net, p1.meituan.net, ad.12306.cn, mesu.apple.com, gdmf.apple.com, m5.amap.com, m5-zb.amap.com, center.amap.com, amap-aos-info-nogw.amap.com, ai.amap.com, optimus-ads.amap.com, logs.amap.com, mobile.cebbank.com, yghsh.cebbank.com, static.95508.com, mps.95508.com, www.cmbc.com.cn, rs.creditcard.cmbc.com.cn, midc.cdn-static.abchina.com.cn, enjoy.cdn-static.abchina.com, firefly.abchina.com.cn, lban.spdb.com.cn, wap.spdb.com.cn, webappcfg.paas.cmbchina.com, mbmodule-openapi.paas.cmbchina.com, mbasecc.bas.cmbchina.com, mbasecc.bcs.cmbchina.com, intellicc.bas.cmbchina.com, intellicc.bcs.cmbchina.com, wap.bank.ecitic.com, imcs.citicbank.com, ump.sz.creditcard.ecitic.com, m.creditcard.ecitic.com, creditcardapp.bankcomm.cn, creditcardapp.bankcomm.com, creditcard.bankcomm.cn, creditcard.bankcomm.com, api.51credit.com, api.wfdata.club, *.pangolin-sdk-toutiao.com, *.pangolin-sdk-toutiao-b.com, *.pangolin-sdk-toutiao1.com, *.pglstatp-toutiao.com, sf*-fe-tos.pglstatp-toutiao.com, www.youtube.com, s.youtube.com, youtubei.googleapis.com, god.game.163.com, *.god.game.163.com, nex.163.com, g1.163.com, *.jable.tv, en.jable.tv, jable.tv, 91jable.top, 91jable.sbs, jable.cfd, jable1.com, jable888.com, jable888.net, jable1.net, jable1.art, jable1.nl, missav.live, missav.ws, missav.ai, missav.com, *.pornhub.com, pornhub.com, ads.95516.com, zhb.zhengzhou.gov.cn, zhb-app.zhengzhou.gov.cn, gdt.qq.com, mi.gdt.qq.com, api.ys7.com, ad.ys7.com, ads.ys7.com, prod-yabuli.qianwen.com, oauth2-open.qianwen.com, yabuli-sh-prod.oss-cn-shanghai.aliyuncs.com, cpro.baidustatic.com, cpro.baidu.com, pos.baidu.com, cbjs.baidu.com, dup.baidustatic.com, eclick.baidu.com, mobads.baidu.com, mobads-logs.baidu.com, mobads-pre-config.cdn.bcebos.com, als.baidu.com, hm.baidu.com, nsclick.baidu.com, mtj.baidu.com, bgg.baidu.com, wn.pos.baidu.com, afd.baidu.com, sp0.baidu.com, c.tieba.baidu.com, tieba.baidu.com, pan.baidu.com, newclient.map.baidu.com, feed.baidu.com, mbd.baidu.com, *.tiktokv.com, *.byteoversea.com, *.tik-tokapi.com, api.pinduoduo.com, meta.pinduoduo.com, mobile.yangkeduo.com, t.pinduoduo.com, apm.pinduoduo.com, log.pinduoduo.com, images.pddpic.com, img.pddpic.com, funimg.pddpic.com, commimg.pddpic.com, ads.service.kugou.com, adserviceretry.kugou.com, adserviceretry.kglink.cn

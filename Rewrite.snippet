@@ -190,10 +190,12 @@ https://creative.live.missav\.(com|ai|ws)/widgets/Spot/lib.js url reject
 # >>>>>>>>>>>>>>> ✅ S ✅ <<<<<<<<<<<<<<
 # > Spotify
 # > hostname = spclient.wg.spotify.com, *-spclient.spotify.com, ads-fa.spotify.com
-^https:\/\/(spclient\.wg\.spotify\.com|[^\/]+-spclient\.spotify\.com)\/[^?]*ad_slot url reject-200
-^https:\/\/(spclient\.wg\.spotify\.com|[^\/]+-spclient\.spotify\.com)\/[^?]*banners url reject-img
-^https:\/\/(spclient\.wg\.spotify\.com|[^\/]+-spclient\.spotify\.com)\/(ads|ad-logic)(\/|\?|$) url reject-200
-^https:\/\/ads-fa\.spotify\.com\/ url reject
+# 广告位 / 横幅接口
+^https:\/\/(spclient\.wg\.spotify\.com|[^\/]+-spclient\.spotify\.com)(:443)?\/[^?]*ad_slot url reject-200
+^https:\/\/(spclient\.wg\.spotify\.com|[^\/]+-spclient\.spotify\.com)(:443)?\/[^?]*banners url reject-img
+# 广告逻辑与广告下发接口（9.2.10 实测路径：/ad-logic/prefetch）
+^https:\/\/(spclient\.wg\.spotify\.com|[^\/]+-spclient\.spotify\.com)(:443)?\/(ads|ad-logic)(\/|\?|$) url reject-200
+^https:\/\/ads-fa\.spotify\.com(:443)?\/ url reject
 
 
 # >>>>>>>>>>>>>>> ✅ T ✅ <<<<<<<<<<<<<<
